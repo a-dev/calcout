@@ -10,7 +10,7 @@ Calcout is an open-source notepad calculator. Write prose and math in a Sheet an
 
 ## Run locally
 
-Install Node 22.12 or later and Bun. From the repository root, run these commands.
+Install Node 22.23.4 or later and Bun. From the repository root, run these commands.
 
 ```sh
 bun install
