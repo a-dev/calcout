@@ -1,0 +1,14 @@
+---
+import Layout from "@/app/layout.astro";
+import HelpView from "@/views/help.astro";
+
+export const prerender = true;
+
+const title = "Calcout Help";
+const description =
+  "Learn how to share calculations by link, protect a copy with a password, and use Calcout’s 37 built-in functions and keyboard shortcuts.";
+---
+
+<Layout title={title} description={description}>
+  <HelpView />
+</Layout>

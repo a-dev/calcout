@@ -1,0 +1,14 @@
+---
+import Layout from "@/app/layout.astro";
+import PrivacyView from "@/views/privacy.astro";
+
+export const prerender = true;
+
+const title = "Calcout Privacy";
+const description =
+  "Calcout stores your Sheets in your browser with no server or user accounts. This page covers browser storage, Share links, Export Files, and deletion.";
+---
+
+<Layout title={title} description={description}>
+  <PrivacyView />
+</Layout>

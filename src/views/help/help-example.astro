@@ -1,0 +1,101 @@
+---
+import { borders, utils } from "#styles";
+
+import { semanticTokenClass, semanticTokens, type EvaluationFixture } from "@/shared/engine";
+
+import styles from "./help.module.css";
+
+type Props = {
+  fixture: EvaluationFixture;
+  compact?: boolean;
+  table?: boolean;
+};
+
+const { fixture, compact = false, table = false } = Astro.props;
+const lines = fixture.source.split("\n").map((source, index) => {
+  const parts: Array<{ text: string; className?: string }> = [];
+  let position = 0;
+  for (const token of semanticTokens(source)) {
+    if (token.from > position) parts.push({ text: source.slice(position, token.from) });
+    parts.push({
+      text: source.slice(token.from, token.to),
+      className: semanticTokenClass(token.kind),
+    });
+    position = token.to;
+  }
+  if (position < source.length) parts.push({ text: source.slice(position) });
+  return { source, parts, result: fixture.expected.results[index] ?? null };
+});
+---
+
+<figure class:list={[styles.example, borders.roundedM, compact && styles.exampleCompact]}>
+  {!table && <figcaption class={utils.visuallyHidden}>{fixture.name}</figcaption>}
+  {table ? (
+    <table class={styles.exampleTable}>
+      <caption class={utils.visuallyHidden}>{fixture.name}</caption>
+      <thead class={styles.exampleHead}>
+        <tr class={styles.exampleRow}>
+          <th class={styles.exampleHeader} scope="col">
+            Line
+          </th>
+          <th class={styles.exampleHeader} scope="col">
+            Result
+          </th>
+        </tr>
+      </thead>
+      <tbody class={styles.exampleBody}>
+        {lines.map((line) => (
+          <tr class={styles.exampleRow}>
+            <td class={styles.exampleSourceCell}>
+              <code class={styles.source}>
+                {line.parts.length === 0
+                  ? " "
+                  : line.parts.map((part) => <span class={part.className}>{part.text}</span>)}
+              </code>
+            </td>
+            <td class={styles.exampleResultCell}>
+              {line.result === null ? (
+                <span class={styles.noResult}>
+                  <span aria-hidden="true">—</span>
+                  <span class={utils.visuallyHidden}>No Result</span>
+                </span>
+              ) : (
+                <span class={styles.result}>
+                  <span class={styles.resultSign} aria-hidden="true">
+                    =
+                  </span>
+                  {line.result}
+                </span>
+              )}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  ) : (
+    <div class={styles.exampleGrid}>
+      {lines.map((line) => (
+        <div class={styles.exampleLine}>
+          <code class={styles.source}>
+            {line.parts.length === 0
+              ? " "
+              : line.parts.map((part) => <span class={part.className}>{part.text}</span>)}
+          </code>
+          {line.result === null ? (
+            <span class={styles.noResult}>
+              <span aria-hidden="true">—</span>
+              <span class={utils.visuallyHidden}>No Result</span>
+            </span>
+          ) : (
+            <span class={styles.result}>
+              <span class={styles.resultSign} aria-hidden="true">
+                =
+              </span>
+              {line.result}
+            </span>
+          )}
+        </div>
+      ))}
+    </div>
+  )}
+</figure>

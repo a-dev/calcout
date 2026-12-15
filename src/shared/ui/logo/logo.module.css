@@ -1,0 +1,48 @@
+@layer ui {
+  .root {
+    --_size: var(--logo-size, 2rem);
+
+    display: flex;
+    gap: calc(var(--_size) * 0.21);
+    align-items: center;
+    block-size: var(--_size);
+
+    & svg {
+      display: block;
+      inline-size: auto;
+      block-size: 100%;
+      margin-bottom: -8px;
+    }
+  }
+
+  .mark {
+    display: contents;
+    flex-shrink: 0;
+  }
+
+  .name {
+    position: relative;
+
+    font-family: var(--font-atkinson), var(--font-sans);
+    font-size: calc(var(--_size) * 1.1);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--logo-letters);
+    white-space: nowrap;
+  }
+
+  .name::before {
+    content: "";
+
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+
+    display: block;
+
+    width: calc(100% + 0.9rem);
+    height: 3px;
+
+    background-color: var(--logo-bg);
+  }
+}

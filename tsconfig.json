@@ -1,0 +1,31 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "exactOptionalPropertyTypes": true,
+    "erasableSyntaxOnly": true,
+    "noUncheckedIndexedAccess": true,
+    "verbatimModuleSyntax": true,
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ],
+      "#styles": [
+        "./src/shared/styles/index.ts"
+      ],
+      "#styles/*": [
+        "./src/shared/styles/*"
+      ],
+      "#storybook/*": [
+        "./.storybook/*"
+      ]
+    }
+  },
+  "include": [
+    ".astro/types.d.ts",
+    "**/*"
+  ],
+  "exclude": [
+    "dist",
+    "tests/css-modules/dist"
+  ]
+}

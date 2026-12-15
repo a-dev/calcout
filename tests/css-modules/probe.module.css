@@ -1,0 +1,3 @@
+.fixture-probe {
+  composes: visually-hidden from "#styles/utils.module.css";
+}

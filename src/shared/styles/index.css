@@ -1,0 +1,54 @@
+@layer reset, base, atoms, ui;
+
+@import url("./vars/palette.css");
+@import url("./vars/colors.css");
+@import url("./vars/fonts.css");
+@import url("./vars/space.css");
+@import url("./vars/shape.css");
+@import url("./vars/shadows.css");
+@import url("./vars/motion.css");
+
+@import url("./reset.css") layer(reset);
+@import url("./semantic-tokens.css") layer(base);
+
+@layer base {
+  html {
+    min-height: 100dvh;
+
+    font-family: var(--font-sans);
+    font-weight: var(--fw-normal);
+    color: var(--color-text-primary);
+
+    color-scheme: light dark;
+    background-color: var(--color-body-bg);
+  }
+
+  html[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  html[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  body {
+    overscroll-behavior: none;
+    min-height: 100dvh;
+  }
+
+  main {
+    display: grid;
+    min-height: 100dvh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

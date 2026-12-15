@@ -1,0 +1,13 @@
+:root {
+  --sp-1: 0.25rem;
+  --sp-2: 0.375rem;
+  --sp-3: 0.5rem;
+  --sp-4: 0.75rem;
+  --sp-5: 1rem;
+  --sp-6: 1.5rem;
+  --sp-7: 2rem;
+  --sp-8: 3rem;
+  --library-width-min: 15rem;
+  --library-width-max: 19rem;
+  --tap-target: 2rem;
+}

@@ -1,0 +1,23 @@
+---
+import DocumentHead from "@/app/document-head.astro";
+import { createThemeBootstrapScript } from "@/shared/lib/theme";
+
+const themeBootstrapScript = createThemeBootstrapScript();
+
+const {
+  title = "Calcout: A simple calculator for your browser",
+  description = "A simple calculator for your browser. Calcout is a lightweight, fast, and easy-to-use calculator that works offline.",
+} = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <DocumentHead title={title} description={description} />
+    <script is:inline set:html={themeBootstrapScript} />
+  </head>
+  <body>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+---
+import "#styles/index.css";
+
+import { Font } from "astro:assets";
+import { SEO } from "astro-seo";
+
+import { withBase } from "@/shared/lib/routing";
+
+type Props = { title: string; description: string };
+
+const { title, description } = Astro.props;
+---
+
+<meta charset="utf-8" />
+<style is:inline>
+  @layer reset, base, atoms, ui;
+</style>
+<Font cssVariable="--font-atkinson" preload />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="generator" content={Astro.generator} />
+<meta name="theme-color" content="#f9f9fa" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#1a1c20" media="(prefers-color-scheme: dark)" />
+<link rel="icon" href={withBase("favicon.ico")} />
+<link rel="icon" type="image/svg+xml" href={withBase("favicon.svg")} />
+<link rel="apple-touch-icon" href={withBase("icons/apple-touch-icon.png")} />
+<link rel="manifest" href={withBase("manifest.webmanifest")} />
+<SEO
+  title={title}
+  description={description}
+  openGraph={{
+    basic: { title, type: "website", image: withBase("calcout-og-image.png") },
+  }}
+  twitter={{ creator: "@a_dev0" }}
+  extend={{
+    meta: [
+      { name: "twitter:image", content: withBase("calcout-og-image.png") },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+    ],
+  }}
+/>

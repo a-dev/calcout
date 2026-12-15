@@ -1,0 +1,62 @@
+---
+import { ArrowLeftIcon, type Icon } from "@phosphor-icons/react";
+
+import { borders } from "#styles";
+import { withBase } from "@/shared/lib/routing";
+import { Logo } from "@/shared/ui/logo";
+
+import styles from "./help.module.css";
+
+interface Props {
+  title: string;
+  intro: string;
+  contents: readonly { id: string; label: string; icon: Icon }[];
+}
+
+const { title, intro, contents } = Astro.props;
+---
+
+<div class:list={[styles.page, styles.guide]}>
+  <div class={styles.masthead}>
+    <a class:list={[styles.back, borders.roundedXs]} href={withBase("")} aria-label="Calcout home">
+      <Logo decorative />
+    </a>
+    <a class:list={[styles.back, borders.roundedS, styles.returnLink]} href={withBase("")}>
+      <ArrowLeftIcon size={17} aria-hidden="true" /> Back to Calcout
+    </a>
+  </div>
+  <header class:list={[styles.banner, borders.roundedL]}>
+    <div>
+      <h1 class={styles.headline}>{title}</h1>
+      <p class={styles.intro}>{intro}</p>
+    </div>
+    <div class={styles.sample}>
+      <slot name="illustration" />
+    </div>
+  </header>
+
+  <div class={styles.layout}>
+    <nav class={styles.topics} id="topics" aria-label="On this page">
+      <p class={styles.contentsTitle}>On this page</p>
+      <ul class={styles.menu}>
+        {contents.map(({ id, label, icon: Icon }) => (
+          <li>
+            <a class:list={[styles.topic, borders.roundedS]} href={`#${id}`}>
+              <Icon className={styles.symbol} size={20} weight="duotone" aria-hidden="true" />
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <slot name="shortcuts" />
+    </nav>
+
+    <article class={styles.article}>
+      <slot />
+    </article>
+  </div>
+
+  <a class:list={[styles.back, borders.roundedXs, styles.backBottom]} href={withBase("")}>
+    ← Back to Calcout
+  </a>
+</div>

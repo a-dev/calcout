@@ -1,0 +1,32 @@
+:root {
+  --rounded-xs: 0.1584rem;
+  --rounded-s: 0.4373rem;
+  --rounded-m: 0.7289rem;
+  --rounded-l: 1.8092rem;
+  --rounded-s-squircle: 0.5831rem;
+  --rounded-m-squircle: 0.8747rem;
+  --rounded-l-squircle: 1.4578rem;
+  --rounded-pill: 9999px;
+  --corner-xs: round;
+  --corner-s: round;
+  --corner-m: round;
+  --corner-l: round;
+  --corner-squircle: round;
+}
+
+@supports (corner-shape: superellipse(2)) {
+  :root {
+    --rounded-xs: 0.5rem;
+    --rounded-s: 0.75rem;
+    --rounded-m: 1.25rem;
+    --rounded-l: 2rem;
+    --rounded-s-squircle: 1rem;
+    --rounded-m-squircle: 1.5rem;
+    --rounded-l-squircle: 2.5rem;
+    --corner-xs: superellipse(3);
+    --corner-s: superellipse(2);
+    --corner-m: superellipse(2);
+    --corner-l: superellipse(1.2);
+    --corner-squircle: squircle;
+  }
+}

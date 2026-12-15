@@ -1,0 +1,724 @@
+---
+import {
+  ArrowUpIcon,
+  NotebookIcon,
+  MathOperationsIcon,
+  FunctionIcon,
+  SquaresFourIcon,
+  PercentIcon,
+  KeyboardIcon,
+  ShieldCheckIcon,
+  GaugeIcon,
+  CopyIcon,
+  DownloadSimpleIcon,
+  ShareNetworkIcon,
+  TrashIcon,
+} from "@phosphor-icons/react";
+
+import Guide from "./help/guide.astro";
+import { borders } from "#styles";
+import { withBase } from "@/shared/lib/routing";
+
+import { BUILTIN_DOCUMENTATION, HELP_EXAMPLES } from "./help/examples";
+import HelpExample from "./help/help-example.astro";
+import styles from "./help/help.module.css";
+
+const groups = Map.groupBy(BUILTIN_DOCUMENTATION, (entry) => entry.group);
+
+const contents = [
+  { id: "reading-a-sheet", label: "Reading a Sheet", icon: NotebookIcon },
+  { id: "language", label: "The language", icon: MathOperationsIcon },
+  { id: "percentages", label: "Percentages", icon: PercentIcon },
+  { id: "functions", label: "Functions", icon: FunctionIcon },
+  { id: "the-app", label: "The app", icon: SquaresFourIcon },
+  { id: "shortcuts", label: "Keyboard shortcuts", icon: KeyboardIcon },
+  { id: "sharing", label: "Sharing by link", icon: ShareNetworkIcon },
+  { id: "accepted-costs", label: "Limits", icon: GaugeIcon },
+] as const;
+---
+
+<Guide
+  title="Help"
+  intro="Share your calculations and notes in one link. Calcout puts a copy of your Sheet in the link without uploading it. Protect the copy with a password when the numbers are private."
+  contents={contents}
+>
+  <HelpExample slot="illustration" fixture={HELP_EXAMPLES.lunch} />
+  <div slot="shortcuts" class={styles.shortcutsMenu}>
+    <a class:list={[styles.topic, borders.roundedS]} href={withBase("privacy/")}>
+      <ShieldCheckIcon className={styles.symbol} size={20} weight="duotone" aria-hidden="true" />
+      Privacy
+    </a>
+  </div>
+
+  <section class={styles.section} aria-labelledby="reading-a-sheet">
+    <h2 class={styles.sectionTitle} id="reading-a-sheet">
+      Reading a Sheet
+    </h2>
+
+    <h3 class={styles.ruleTitle} id="lines-and-results">
+      Lines and Results
+    </h3>
+    <p class={styles.body}>
+      A Sheet is a list of Lines that can mix prose and math. When a Line produces a value, Calcout
+      shows its Result beside the Line on wide screens and below it on narrow screens.
+    </p>
+    <HelpExample fixture={HELP_EXAMPLES.arithmetic} />
+
+    <h3 class={styles.ruleTitle} id="quiet-lines">
+      Why a Line shows no Result
+    </h3>
+    <p class={styles.body}>
+      A bare number such as <code class:list={[styles.inlineCode, borders.roundedXs]}>30</code> or a
+      literal definition like <code class:list={[styles.inlineCode, borders.roundedXs]}>x = 5</code>{" "}
+      or <code class:list={[styles.inlineCode, borders.roundedXs]}>Rent: 1200</code> already shows
+      its value, so Calcout does not repeat it as a Result. These Quiet Lines still define their
+      names for later Lines and count in{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>total</code> and other Aggregate
+      Lines.
+    </p>
+    <p class={styles.body}>
+      A definition that computes a value, such as{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>x = 2 + 3</code>, shows its Result.
+      Put a defined name on a Line by itself to see its current value. Any unknown word stays prose.
+    </p>
+    <HelpExample fixture={HELP_EXAMPLES.quietDefinitions} />
+
+    <h3 class={styles.ruleTitle} id="forcing-a-result">
+      Showing a Result with "="
+    </h3>
+    <p class={styles.body}>
+      End a Line with <code class:list={[styles.inlineCode, borders.roundedXs]}>=</code> and an
+      expression to show a Result even on a Quiet Line. Calcout evaluates only what comes after{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>=</code> and never checks the left
+      side, so <code class:list={[styles.inlineCode, borders.roundedXs]}>2 + 2 = 9</code> shows 9.
+    </p>
+    <p class={styles.body}>
+      A trailing <code class:list={[styles.inlineCode, borders.roundedXs]}>=</code> with nothing
+      after it shows no Result. When a single name comes before{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>=</code>, the Line defines a
+      Variable.
+    </p>
+    <HelpExample fixture={HELP_EXAMPLES.forcedResult} />
+    <a class:list={[styles.topicReturn, styles.link]} href="#topics">
+      <ArrowUpIcon size={16} aria-hidden="true" /> Back to contents
+    </a>
+  </section>
+
+  <section class={styles.section} aria-labelledby="language">
+    <h2 class={styles.sectionTitle} id="language">
+      The language
+    </h2>
+
+    <h3 class={styles.ruleTitle} id="numbers">
+      Numbers
+    </h3>
+    <p class={styles.body}>
+      Use a decimal point and leave out thousands separators, as in{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>1234.56</code>. Commas separate
+      function arguments, so a comma inside{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>1,234.56</code> or{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>2,5</code> leaves the Line without a
+      Result. Write <code class:list={[styles.inlineCode, borders.roundedXs]}>2.5</code> for two and
+      a half.
+    </p>
+    <HelpExample fixture={HELP_EXAMPLES.numberInput} />
+
+    <h3 class={styles.ruleTitle} id="names-and-variables">
+      Names and Variables
+    </h3>
+    <p class={styles.body}>
+      A Variable name is one word made of letters in any script, digits, and underscores. Case
+      matters, so <code class:list={[styles.inlineCode, borders.roundedXs]}>Rent</code> and{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>rent</code> are two different
+      Variables.
+    </p>
+    <p class={styles.body}>
+      Definitions apply downward through the Sheet, and each Line uses the nearest definition above
+      it. Using a name above its first definition leaves that Line without a Result while the rest
+      of the Sheet still evaluates.
+    </p>
+    <HelpExample fixture={HELP_EXAMPLES.variables} />
+
+    <h3 class={styles.ruleTitle} id="label-lines">
+      Label Lines
+    </h3>
+    <p class={styles.body}>
+      Write one name, a colon, at least one space, and a number or expression to define a Variable
+      on a Label Line, as in{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>Rent: 1200</code>. When the text
+      after the colon has no value, the Line stays prose and defines nothing. Colons in times,
+      ratios, URLs, and sentences do not define Variables.
+    </p>
+    <HelpExample fixture={HELP_EXAMPLES.labelHazards} table />
+
+    <h3 class={styles.ruleTitle} id="aggregates">
+      Aggregate Lines
+    </h3>
+    <p class={styles.body}>
+      Write <code class:list={[styles.inlineCode, borders.roundedXs]}>total</code> or{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>sum</code> alone on a Line to add
+      the run of values above it,{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>average</code> for their arithmetic
+      mean, or <code class:list={[styles.inlineCode, borders.roundedXs]}>count</code> for how many
+      values are in the run.
+    </p>
+    <p class={styles.body}>
+      That Aggregate run skips blank Lines directly above the Aggregate Line and ignores prose Lines
+      between values. A blank Line between two values ends the run, as does an earlier Aggregate
+      Line or a Silenced Line.
+    </p>
+    <p class={styles.body}>
+      To store the Result in a Variable, write{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>Subtotal: total</code> or{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>Subtotal = total</code>. The
+      aggregate word must stand alone after the colon or equals sign.
+    </p>
+    <HelpExample fixture={HELP_EXAMPLES.aggregateRun} />
+    <HelpExample fixture={HELP_EXAMPLES.aggregateKinds} />
+    <p class={styles.body}>
+      Calcout combines the values in an Aggregate run before rounding to 64 significant digits, so
+      changing their order does not change the Result.
+    </p>
+    <HelpExample fixture={HELP_EXAMPLES.aggregateOrder} />
+
+    <h3 class={styles.ruleTitle} id="sum-two-ways">
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>sum</code> with and without
+      parentheses
+    </h3>
+    <p class={styles.body}>
+      With parentheses, <code class:list={[styles.inlineCode, borders.roundedXs]}>sum(1, 2)</code>{" "}
+      calls the built-in function on its arguments. Alone on a Line,{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>sum</code> acts as an Aggregate Line
+      and adds the run above it.
+    </p>
+    <HelpExample fixture={HELP_EXAMPLES.sumTwoWays} />
+
+    <h3 class={styles.ruleTitle} id="silencing">
+      Silencing a Line
+    </h3>
+    <p class={styles.body}>
+      Start a Line with <code class:list={[styles.inlineCode, borders.roundedXs]}>#</code> to make
+      it a Silenced Line. Calcout shows no Result for it and starts a fresh Aggregate run below it.
+      Use <code class:list={[styles.inlineCode, borders.roundedXs]}>#</code> to set aside an old
+      number or stop Calcout from reading prose as math or a Label Line.
+    </p>
+    <HelpExample fixture={HELP_EXAMPLES.silencing} />
+
+    <h3 class={styles.ruleTitle} id="line-references">
+      Line references
+    </h3>
+    <p class={styles.body}>
+      Line numbers start at 1, so{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>@2</code> reads the value of the
+      second Line. Because a Line reference reads the underlying value, it works on Quiet Lines such
+      as <code class:list={[styles.inlineCode, borders.roundedXs]}>Rent: 1200</code>.
+    </p>
+    <p class={styles.body}>
+      A Line reference can point only to an earlier Line. Referring to the current Line, a later
+      Line, <code class:list={[styles.inlineCode, borders.roundedXs]}>@0</code>, or a Line number
+      past the end of the Sheet produces no Result.
+    </p>
+    <HelpExample fixture={HELP_EXAMPLES.lineReference} />
+    <HelpExample fixture={HELP_EXAMPLES.invalidReference} />
+
+    <h3 class={styles.ruleTitle} id="operator-words">
+      Operator words
+    </h3>
+    <p class={styles.body}>
+      Calcout reads seven words inside prose as operators.{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>of</code>,{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>at</code>, and{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>times</code> multiply,{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>per</code> and{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>divided by</code> divide,{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>plus</code> adds, and{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>minus</code> subtracts. Operator
+      words ignore case, so <code class:list={[styles.inlineCode, borders.roundedXs]}>TIMES</code>{" "}
+      also multiplies.
+    </p>
+    <HelpExample fixture={HELP_EXAMPLES.operatorWords} />
+
+    <h3 class={styles.ruleTitle} id="percentages">
+      Percentages
+    </h3>
+    <p class={styles.body}>
+      Adding or subtracting a percentage applies it to the value on the left of{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>+</code> or{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>-</code>, so{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>100 + 3%</code> gives 103 and{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>100 - 3%</code> gives 97.
+    </p>
+    <p class={styles.body}>
+      In other expressions, a percentage works as a decimal fraction, so{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>20% of 80</code> and{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>50 * 20%</code> both multiply by
+      0.2. A percentage on its own keeps its{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>%</code> sign. Because{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>%</code> always marks a percentage,{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>8 % 3</code> produces no Result. Use{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>mod(8, 3)</code> for a remainder.
+    </p>
+    <HelpExample fixture={HELP_EXAMPLES.percentages} />
+    <HelpExample fixture={HELP_EXAMPLES.percentIsNotRemainder} />
+
+    <h3 class={styles.ruleTitle} id="user-functions">
+      User functions
+    </h3>
+    <p class={styles.body}>
+      Define a User function with a name, comma-separated parameters in parentheses, an equals sign,
+      and an expression, as in{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>
+        priceWithTax(price, rate) = price + rate%
+      </code>
+      .
+    </p>
+    <p class={styles.body}>
+      Calcout re-evaluates the Sheet on every keystroke, so it refuses functions that call
+      themselves and could freeze the editor.
+    </p>
+    <HelpExample fixture={HELP_EXAMPLES.userFunction} />
+    <HelpExample fixture={HELP_EXAMPLES.recursiveFunction} />
+
+    <h3 class={styles.ruleTitle} id="precision">
+      Precision
+    </h3>
+    <p class={styles.body}>
+      Calcout computes with 64 significant digits. Results show up to 15 significant digits, and
+      whole numbers of up to 21 digits appear in full. Copying a single Result copies the
+      full-precision value.
+    </p>
+    <HelpExample fixture={HELP_EXAMPLES.precision} />
+    <a class:list={[styles.topicReturn, styles.link]} href="#topics">
+      <ArrowUpIcon size={16} aria-hidden="true" /> Back to contents
+    </a>
+  </section>
+
+  <section class={styles.section} aria-labelledby="functions">
+    <h2 class={styles.sectionTitle} id="functions">
+      Functions
+    </h2>
+    <p class={styles.body}>
+      Calcout supplies {BUILTIN_DOCUMENTATION.length} built-in functions. Most take one argument.{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>nthRoot</code>,{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>gcd</code>,{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>lcm</code>,{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>atan2</code>, and{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>mod</code> take two,{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>log</code> takes an optional second
+      argument for the base, and{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>min</code>,{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>max</code>,{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>sum</code>,{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>mean</code>,{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>median</code>, and{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>hypot</code> take one or more.{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>factorial</code> and{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>gamma</code> accept integers only
+      and show no Result for fractional values.
+    </p>
+    <div
+      class:list={[styles.tableScroll, borders.roundedM]}
+      tabindex="0"
+      role="region"
+      aria-label="Built-in functions table"
+    >
+      <table class={styles.table} aria-label="Built-in functions">
+        <thead class={styles.tableHead}>
+          <tr class={styles.tableRow}>
+            <th class={styles.headerCell} scope="col">
+              Function
+            </th>
+            <th class={styles.headerCell} scope="col">
+              Signature
+            </th>
+            <th class={styles.headerCell} scope="col">
+              What it does
+            </th>
+            <th class={styles.headerCell} scope="col">
+              Example
+            </th>
+          </tr>
+        </thead>
+        {[...groups].map(([group, entries]) => (
+          <tbody class={styles.tableBody}>
+            <tr class={styles.groupRow}>
+              <th class={styles.groupCell} colspan="4" scope="rowgroup">
+                {group}
+              </th>
+            </tr>
+            {entries.map((entry) => (
+              <tr class={styles.tableRow}>
+                <th class={styles.rowHeader} scope="row">
+                  <code class:list={[styles.inlineCode, borders.roundedXs]}>{entry.name}</code>
+                </th>
+                <td class={styles.tableCell}>
+                  <code class={styles.signature}>{entry.signature}</code>
+                </td>
+                <td class={styles.tableCell}>{entry.description}</td>
+                <td class={styles.tableExampleCell}>
+                  <HelpExample fixture={entry.example} compact />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        ))}
+      </table>
+    </div>
+    <a class:list={[styles.topicReturn, styles.link]} href="#topics">
+      <ArrowUpIcon size={16} aria-hidden="true" /> Back to contents
+    </a>
+  </section>
+
+  <section class={styles.section} aria-labelledby="the-app">
+    <h2 class={styles.sectionTitle} id="the-app">
+      The app
+    </h2>
+
+    <h3 class={styles.ruleTitle} id="library">
+      The Library
+    </h3>
+    <p class={styles.body}>
+      The Library lists Sheets by their most recent edit, newest first by default. Open the Sort
+      order menu below "New Sheet" to sort by update time or Title. Calcout remembers your choice,
+      and opening a Sheet does not change its place. You cannot reorder Sheets by hand.
+    </p>
+    <p class={styles.body}>
+      Select "Search titles" to filter the Library by Title. It does not search the Lines inside a
+      Sheet.
+    </p>
+
+    <h3 class={styles.ruleTitle} id="titles">
+      Titles
+    </h3>
+    <p class={styles.body}>
+      Until you rename a Sheet, its Title follows its first Line with text, or reads "Untitled"
+      while the Sheet is empty. Edit the Title field on the open Sheet's row in the Library to set a
+      fixed Title. Clear that field to use the first Line with text again.
+    </p>
+
+    <h3 class={styles.ruleTitle} id="sheet-lifecycle">
+      New, Duplicate, and Delete
+    </h3>
+    <p class={styles.body}>
+      "New Sheet" creates and opens an empty Sheet. On any Sheet row in the Library, "Duplicate"{" "}
+      <CopyIcon className={styles.uiIcon} size={14} aria-hidden="true" /> opens a copy with "copy"
+      added to its Title.
+    </p>
+    <p class={styles.body}>
+      "Delete sheet" above the editor or "Delete" in the Library{" "}
+      <TrashIcon className={styles.uiIcon} size={14} aria-hidden="true" /> asks for confirmation
+      before removing a Sheet permanently. Calcout has no Trash. Deleting the last Sheet in the
+      Library creates a new empty one.
+    </p>
+    <p class={styles.body}>
+      To remove all Sheets from this browser profile, select "Clean library" beside "Search titles",
+      then confirm with "Remove all Sheets". This leaves one blank Sheet. Choose "Export Library" in
+      About first if you want a backup.
+    </p>
+
+    <h3 class={styles.ruleTitle} id="copying-results">
+      Copying a Result
+    </h3>
+    <p class={styles.body}>
+      Click a Result or press <kbd class:list={[styles.kbd, borders.roundedXs]}>Cmd/Ctrl-C</kbd>{" "}
+      with no text selected to copy the full-precision value. A brief Toast confirms the copy. On a
+      Line without a Result, <kbd class:list={[styles.kbd, borders.roundedXs]}>Cmd/Ctrl-C</kbd> with
+      no selection copies the whole Line.
+    </p>
+
+    <h3 class={styles.ruleTitle} id="copying-sheet">
+      Copying a Sheet as text
+    </h3>
+    <p class={styles.body}>
+      In "Sheet actions", select "Copy sheet as text" to copy one text line per Line in the Sheet.
+      Lines with a Result copy as{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>expression = Result</code>, while
+      prose, blank Lines, and Quiet Lines such as{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>x = 5</code> stay as typed.
+    </p>
+    <p class={styles.body}>
+      Copied Results match what you see on screen, including two decimal places in Money Mode. Click
+      a Result or press <kbd class:list={[styles.kbd, borders.roundedXs]}>Cmd/Ctrl-C</kbd> when you
+      need full precision.
+    </p>
+
+    <h3 class={styles.ruleTitle} id="shortcuts">
+      Keyboard shortcuts
+    </h3>
+    <dl class={styles.shortcuts}>
+      <div class={styles.shortcut}>
+        <dt class={styles.shortcutKey}>
+          <kbd class:list={[styles.kbd, borders.roundedXs]}>Cmd/Ctrl-K</kbd>
+        </dt>
+        <dd class={styles.shortcutDescription}>Open and focus "Search titles" in the Library.</dd>
+      </div>
+      <div class={styles.shortcut}>
+        <dt class={styles.shortcutKey}>
+          <kbd class:list={[styles.kbd, borders.roundedXs]}>Cmd/Ctrl-C</kbd>
+        </dt>
+        <dd class={styles.shortcutDescription}>
+          With nothing selected, copy the current Line's full-precision Result, or copy the whole
+          Line when it has no Result.
+        </dd>
+      </div>
+      <div class={styles.shortcut}>
+        <dt class={styles.shortcutKey}>
+          <kbd class:list={[styles.kbd, borders.roundedXs]}>Cmd/Ctrl-S</kbd>
+        </dt>
+        <dd class={styles.shortcutDescription}>
+          Download the current Sheet as an Export File. Calcout saves edits to your browser as you
+          type.
+        </dd>
+      </div>
+      <div class={styles.shortcut}>
+        <dt class={styles.shortcutKey}>
+          <kbd class:list={[styles.kbd, borders.roundedXs]}>Escape</kbd>
+        </dt>
+        <dd class={styles.shortcutDescription}>
+          Leave the editor, or close the open panel or dialog.
+        </dd>
+      </div>
+    </dl>
+
+    <h3 class={styles.ruleTitle} id="money-mode">
+      Money Mode
+    </h3>
+    <p class={styles.body}>
+      Money Mode displays every Result on the current Sheet with two decimal places. Export Files
+      and Share links keep this Display Setting with the Sheet.
+    </p>
+    <p class={styles.body}>
+      Calculations still use the full-precision values. Here, each 1.005 displays as 1.01, and their
+      total is 2.01 even though the rounded displays add up to 2.02.
+    </p>
+    <HelpExample fixture={HELP_EXAMPLES.moneyMode} />
+
+    <h3 class={styles.ruleTitle} id="theme">
+      Theme
+    </h3>
+    <p class={styles.body}>
+      In "About", choose "Light", "Dark", or "System" under "Appearance". Your Theme applies to
+      Calcout, Help, and Privacy, and "System" follows your device setting.
+    </p>
+
+    <h3 class={styles.ruleTitle} id="narrow-screens">
+      Narrow screens
+    </h3>
+    <p class={styles.body}>
+      On narrow screens, Calcout shows the Library pane and the Sheet pane one at a time and places
+      each Result below its Line. Use "Back to Library" and "Back to Sheet" to move between panes,
+      and open "Sheet actions" for Money Mode and Line numbers.
+    </p>
+    <a class:list={[styles.topicReturn, styles.link]} href="#topics">
+      <ArrowUpIcon size={16} aria-hidden="true" /> Back to contents
+    </a>
+  </section>
+
+  <section class={styles.section} aria-labelledby="sharing">
+    <h2 class={styles.sectionTitle} id="sharing">
+      Sharing by link
+    </h2>
+
+    <h3 class={styles.ruleTitle} id="share-link">
+      Share a Sheet by link
+    </h3>
+    <p class={styles.body}>
+      Select "Share" above the editor{" "}
+      <ShareNetworkIcon className={styles.uiIcon} size={14} aria-hidden="true" />. Pick "Share
+      sheet" for a Plain link, or pick "Share sheet securely" and enter a password for a Protected
+      link, then select "Copy link".
+    </p>
+    <p class={styles.body}>
+      A Share link embeds a copy of the Sheet as it stood when you copied the link. Later edits stay
+      in your Library, and you cannot revoke a link once you send it.
+    </p>
+
+    <h3 class={styles.ruleTitle} id="plain-link">
+      Plain links
+    </h3>
+    <p class={styles.body}>
+      "Share sheet" creates a Plain link that anyone with the URL can read. Use it only when the
+      Sheet contains no private data.
+    </p>
+
+    <h3 class={styles.ruleTitle} id="protected-link">
+      Protected links
+    </h3>
+    <p class={styles.body}>
+      "Share sheet securely" encrypts the Sheet before putting it in the link, so the recipient
+      needs both the URL and the password. Send the password in a separate message or app. Calcout
+      cannot recover a lost password.
+    </p>
+    <p class={styles.body}>
+      Use at least 15 characters. Anyone with the link can try password guesses offline. Select
+      "Generate" to replace the password with seven random words chosen on your device. The new
+      password is visible until you select "Hide password". Select "Copy password" and send it
+      separately before copying the link, which replaces the password on your clipboard.
+    </p>
+    <p class={styles.body}>
+      The first use of "Generate" downloads the{" "}
+      <a class:list={[styles.link, borders.roundedXs]} href="https://www.eff.org/dice">
+        Electronic Frontier Foundation’s long word list
+      </a>{" "}
+      (dice codes removed,{" "}
+      <a
+        class:list={[styles.link, borders.roundedXs]}
+        href="https://creativecommons.org/licenses/by/4.0/"
+      >
+        CC BY 4.0
+      </a>
+      ). Calcout caches the list for offline use when browser storage is available. You can always
+      enter your own password.
+    </p>
+    <p class={styles.body}>
+      Your browser derives an encryption key from the password with PBKDF2-SHA-256 and encrypts the
+      Sheet with AES-256-GCM. Calcout refuses to open the link when the password is wrong or the
+      encrypted data has changed. If your browser lacks Web Crypto support, Calcout lets you know so
+      you can fall back to a Plain link for non-private Sheets.
+    </p>
+
+    <h3 class={styles.ruleTitle} id="opening-a-link">
+      Opening a Share link
+    </h3>
+    <p class={styles.body}>
+      Open a Share link in your browser to review the Import prompt. Plain links show the Sheet's
+      Title right away, while Protected links ask for the password first. Select "Import" to add it
+      as a new Sheet in your Library without changing your existing Sheets.
+    </p>
+
+    <h3 class={styles.ruleTitle} id="link-limits">
+      When a Sheet is too large
+    </h3>
+    <p class={styles.body}>
+      A Share link can hold at most 2,000 characters. When a Sheet exceeds that limit, Calcout shows
+      a message and leaves your clipboard untouched. Select "Download"{" "}
+      <DownloadSimpleIcon className={styles.uiIcon} size={14} aria-hidden="true" /> in "Sheet
+      actions" to save an Export File instead. Calcout writes Export Files as unencrypted JSON, so
+      send the file only over a channel you trust.
+    </p>
+    <a class:list={[styles.topicReturn, styles.link]} href="#topics">
+      <ArrowUpIcon size={16} aria-hidden="true" /> Back to contents
+    </a>
+  </section>
+
+  <section class={styles.section} aria-labelledby="accepted-costs">
+    <h2 class={styles.sectionTitle} id="accepted-costs">
+      Limits
+    </h2>
+
+    <h3 class={styles.ruleTitle} id="operator-word-cost">
+      When prose triggers an operator word
+    </h3>
+    <p class={styles.body}>
+      Calcout reads <code class:list={[styles.inlineCode, borders.roundedXs]}>at</code> as
+      multiplication in{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>3 coffees at 4.50</code>, so{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>flight 447 at gate 12</code>{" "}
+      multiplies 447 by 12 and shows 5364. Semantic highlight colors{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>at</code> as an operator word in
+      both Lines so you can spot the cause. Start the Line with{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>#</code> to silence it.
+    </p>
+    <HelpExample fixture={HELP_EXAMPLES.acceptedAt} />
+
+    <h3 class={styles.ruleTitle} id="label-cost">
+      Labels with numbers define Variables
+    </h3>
+    <p class={styles.body}>
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>TODO: 3</code> matches the Label
+      Line format and defines <code class:list={[styles.inlineCode, borders.roundedXs]}>TODO</code>{" "}
+      as 3, while <code class:list={[styles.inlineCode, borders.roundedXs]}>TODO: buy milk</code>{" "}
+      has no value and remains prose. Start{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>TODO: 3</code> with{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>#</code> when you want plain prose.
+    </p>
+    <HelpExample fixture={HELP_EXAMPLES.acceptedLabel} />
+
+    <h3 class={styles.ruleTitle} id="reference-position-cost">
+      Line references follow position
+    </h3>
+    <p class={styles.body}>
+      <a class:list={[styles.link, borders.roundedXs]} href="#line-references">
+        Line references
+      </a>{" "}
+      track Line numbers by position, so{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>@2</code> always reads whatever is
+      currently on the second Line. Inserting or deleting a Line above Line 2 shifts what{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>@2</code> reads without warning.
+    </p>
+
+    <h3 class={styles.ruleTitle} id="unsupported-functions">
+      Calcout omits random functions
+    </h3>
+    <p class={styles.body}>
+      Calcout has no built-in{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>random</code> or{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>randomInt</code> function because
+      they rely on binary floating-point numbers instead of decimal arithmetic. Calling either name
+      produces no Result.
+    </p>
+    <HelpExample fixture={HELP_EXAMPLES.unsupportedRandom} />
+
+    <h3 class={styles.ruleTitle} id="silent-local-failure">
+      Unfinished Lines and division by zero
+    </h3>
+    <p class={styles.body}>
+      When Calcout cannot read a Line, such as{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>2 +</code> while you are still
+      typing, it leaves that Result blank and keeps evaluating the rest of the Sheet. Dividing by
+      zero produces <code class:list={[styles.inlineCode, borders.roundedXs]}>Infinity</code> or{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>NaN</code>.
+    </p>
+    <HelpExample fixture={HELP_EXAMPLES.invalidLine} />
+    <HelpExample fixture={HELP_EXAMPLES.infinityAndNan} />
+
+    <h3 class={styles.ruleTitle} id="not-in-v1">
+      Supported values
+    </h3>
+    <p class={styles.body}>
+      Calcout currently evaluates numbers and percentages. It does not yet support currency symbols,
+      units, or date math. See the{" "}
+      <a
+        class:list={[styles.link, borders.roundedXs]}
+        href="https://github.com/a-dev/calcout/blob/main/docs/plan.md"
+      >
+        project plan
+      </a>{" "}
+      for planned language additions.
+    </p>
+    <a class:list={[styles.topicReturn, styles.link]} href="#topics">
+      <ArrowUpIcon size={16} aria-hidden="true" /> Back to contents
+    </a>
+  </section>
+</Guide>
+
+<script is:inline>
+  const topics = document.getElementById("topics");
+  const headings = Array.from(document.querySelectorAll("article h2, article h3"), (heading) => {
+    const parent = heading.closest("section").getAttribute("aria-labelledby");
+    const link =
+      topics.querySelector(`a[href="#${heading.id}"]`) ??
+      topics.querySelector(`a[href="#${parent}"]`);
+    return { heading, link };
+  });
+
+  let current;
+  function updateTopic() {
+    const marker = Math.max(32, window.innerHeight * 0.15);
+    const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+    const active = atEnd
+      ? headings.at(-1)
+      : headings.findLast(({ heading }) => heading.getBoundingClientRect().top <= marker);
+    const next = (active ?? headings[0]).link;
+    if (next === current) return;
+    current?.removeAttribute("aria-current");
+    current = next;
+    current.setAttribute("aria-current", "location");
+  }
+
+  window.addEventListener("scroll", updateTopic, { passive: true });
+  window.addEventListener("resize", updateTopic);
+  window.addEventListener("pageshow", updateTopic);
+  document.fonts.ready.then(updateTopic);
+  updateTopic();
+</script>

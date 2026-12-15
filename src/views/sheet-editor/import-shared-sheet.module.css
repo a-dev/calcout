@@ -1,0 +1,38 @@
+.title {
+  overflow: hidden;
+  display: block;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.form {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.popup {
+  gap: var(--sp-5);
+  max-width: 36rem;
+
+  @media (width <= 30rem) {
+    padding: var(--sp-5);
+  }
+}
+
+.close {
+  margin-inline-end: auto;
+}
+
+.hint {
+  margin: 0;
+  font-size: var(--fs-s);
+  color: var(--color-text-on-panel-secondary);
+}
+
+.error {
+  color: var(--color-state-error);
+}
+
+.error:empty {
+  position: absolute;
+}

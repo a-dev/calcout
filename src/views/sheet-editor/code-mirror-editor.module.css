@@ -1,0 +1,174 @@
+.root {
+  height: 100%;
+  min-height: 0;
+
+  :global(.cm-editor) {
+    height: 100%;
+  }
+
+  :global(.cm-focused) {
+    outline: none;
+
+    @media (forced-colors: active) {
+      outline: 2px solid highlight;
+      outline-offset: -2px;
+    }
+  }
+
+  :global(.cm-scroller) {
+    overflow: auto;
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--lh-normal);
+  }
+
+  :global(.cm-content) {
+    caret-shape: bar;
+
+    padding: 0;
+
+    font-size: var(--fs-sheet);
+    color: var(--color-text-primary);
+
+    caret-color: var(--color-caret);
+  }
+
+  :global(.cm-line) {
+    --_line-inset: var(--sp-6);
+    --_line-start: var(--_line-inset);
+    --_line-end: max(var(--_line-inset), env(safe-area-inset-right));
+
+    position: relative;
+    padding-block: var(--sp-2) calc(var(--sp-2) + 1px);
+    padding-inline: var(--_line-start) var(--_line-end);
+  }
+
+  :global(.cm-calcout-numbered) :global(.cm-line) {
+    --_line-start: calc(var(--_line-inset) + 2.5rem);
+  }
+
+  :global(.cm-calcout-line-number) {
+    cursor: pointer;
+    user-select: none;
+
+    position: absolute;
+    inset-inline-start: var(--sp-3);
+
+    min-width: 2.25rem;
+    padding-inline: var(--sp-2);
+    border: 0;
+    border-radius: var(--rounded-xs);
+
+    font: inherit;
+    font-size: 0.8em;
+    line-height: calc(var(--lh-normal) / 0.8);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-sheet-result-sign);
+    text-align: end;
+
+    background: none;
+
+    corner-shape: var(--corner-xs);
+  }
+
+  @media (hover: hover) {
+    :global(.cm-calcout-line-number):hover {
+      color: var(--color-sheet-number);
+    }
+  }
+
+  :global(.cm-line):first-child {
+    padding-block-start: var(--sp-5);
+  }
+
+  :global(.cm-line):last-child {
+    padding-block-end: var(--sp-5);
+  }
+
+  :global(.cm-line):not(:last-child)::after {
+    pointer-events: none;
+    content: "";
+
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline: var(--_line-start) var(--_line-end);
+
+    height: 1px;
+
+    background-color: var(--color-sheet-line-border);
+  }
+
+  :global(.cm-line):has(:global(.cm-calcout-result)) {
+    background-color: var(--color-sheet-line-band);
+  }
+
+  :global(.cm-line.cm-activeLine) {
+    background-color: var(--color-sheet-active-line);
+  }
+
+  :global(.cm-selectionBackground),
+  :global(.cm-content) ::selection {
+    background-color: var(--color-sheet-selection);
+  }
+
+  :global(.cm-calcout-result) {
+    user-select: none;
+
+    float: inline-end;
+
+    padding-inline: var(--sp-3);
+    border-radius: var(--rounded-xs);
+
+    font-weight: var(--fw-semibold);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-sheet-result-value);
+
+    transition: background-color var(--duration-fast) var(--easing-standard);
+
+    corner-shape: var(--corner-xs);
+  }
+
+  :global(.cm-calcout-result)::before {
+    content: "=";
+    margin-inline-end: var(--sp-4);
+    font-weight: var(--fw-normal);
+    color: var(--color-sheet-result-sign);
+  }
+
+  @media (hover: hover) {
+    :global(.cm-calcout-result):hover {
+      cursor: copy;
+      background-color: var(--color-sheet-result-hover-bg);
+    }
+  }
+}
+
+@media (width <= 40rem) {
+  .root :global(.cm-scroller) {
+    padding-block-end: var(--sp-8);
+  }
+
+  .root :global(.cm-line) {
+    --_line-inset: var(--sp-5);
+    --_line-start: max(var(--_line-inset), env(safe-area-inset-left));
+  }
+
+  .root :global(.cm-calcout-result) {
+    float: none;
+    display: block;
+
+    width: max-content;
+    max-width: 100%;
+    margin-block-start: var(--sp-1);
+    margin-inline-start: 0;
+    padding-inline: 0;
+  }
+
+  /*
+   * CodeMirror adds a `<br>` after a Line that ends in a widget.
+   * A block Result gives that `<br>` its own empty line box.
+   */
+  .root :global(.cm-line):has(:global(.cm-calcout-result)) > br {
+    display: none;
+  }
+}

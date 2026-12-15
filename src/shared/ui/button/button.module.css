@@ -1,0 +1,115 @@
+@layer ui {
+  .root {
+    cursor: pointer;
+    user-select: none;
+
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: var(--sp-2);
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid transparent;
+
+    font-size: var(--fs-s);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-tight);
+    text-decoration: none;
+    white-space: nowrap;
+
+    background-color: transparent;
+
+    transition:
+      color var(--duration-fast) var(--easing-standard),
+      background-color var(--duration-fast) var(--easing-standard),
+      border-color var(--duration-fast) var(--easing-standard),
+      box-shadow var(--duration-fast) var(--easing-standard);
+
+    &:focus-visible {
+      outline: 2px solid var(--color-focus-ring);
+      outline-offset: 2px;
+    }
+
+    &:disabled,
+    &[data-disabled] {
+      cursor: not-allowed;
+      opacity: 0.45;
+    }
+
+    &[data-loading] {
+      cursor: progress;
+      opacity: 0.6;
+    }
+  }
+
+  .size-s {
+    padding-block: var(--sp-2);
+    padding-inline: var(--sp-3);
+    font-size: var(--fs-s);
+  }
+
+  .size-m {
+    gap: var(--sp-3);
+    padding-block: var(--sp-2);
+    padding-inline: var(--sp-4);
+    font-size: var(--fs-m);
+  }
+
+  .size-icon-s {
+    aspect-ratio: 1;
+    inline-size: var(--tap-target);
+    block-size: var(--tap-target);
+    padding: 0;
+  }
+
+  .variant-primary {
+    color: var(--color-text-on-accent);
+    background-color: var(--color-accent);
+  }
+
+  .variant-secondary {
+    border-color: var(--color-border-subtle);
+    color: var(--color-text-primary);
+    background-color: var(--color-panel-bg);
+  }
+
+  .variant-outline {
+    border-color: var(--color-border-strong);
+    color: var(--color-text-secondary);
+    background-color: transparent;
+  }
+
+  .variant-destructive {
+    color: var(--color-text-on-destructive);
+    background-color: var(--color-destructive);
+  }
+
+  .variant-ghost {
+    color: var(--color-text-tertiary);
+  }
+
+  @media (hover: hover) {
+    .variant-primary:hover:not(:disabled, [data-disabled]) {
+      background-color: var(--color-accent-strong);
+    }
+
+    .variant-secondary:hover:not(:disabled, [data-disabled]) {
+      border-color: var(--color-border-strong);
+      background-color: var(--color-panel-hover-bg);
+    }
+
+    .variant-outline:hover:not(:disabled, [data-disabled]) {
+      color: var(--color-text-primary);
+      background-color: var(--color-state-muted-bg);
+    }
+
+    .variant-destructive:hover:not(:disabled, [data-disabled]) {
+      background-color: var(--color-destructive-strong);
+    }
+
+    .variant-ghost:hover:not(:disabled, [data-disabled]) {
+      color: var(--color-text-primary);
+      background-color: var(--color-state-muted-bg);
+    }
+  }
+}

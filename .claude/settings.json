@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "statusMessage": "Formatting & linting edited file",
+            "command": "in=\"$(cat)\"; f=\"$(jq -r '.tool_input.file_path // .tool_response.filePath // empty' <<<\"$in\")\"; case \"$f\" in *.ts|*.tsx|*.astro|*.mjs|*.css) touch \"${TMPDIR:-/tmp}/calcout-verify-$(jq -r '.session_id // \"unknown\"' <<<\"$in\").pending\" ;; esac; case \"$f\" in *.ts|*.tsx) bunx oxfmt \"$f\" && bunx oxlint \"$f\" ;; esac 2>&1 || true"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "statusMessage": "Verifying: css:generate, format, lint, css:types",
+            "timeout": 120,
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/verify.sh\""
+          }
+        ]
+      }
+    ]
+  }
+}

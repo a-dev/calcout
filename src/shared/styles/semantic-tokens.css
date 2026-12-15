@@ -1,0 +1,120 @@
+.cm-calcout-number {
+  color: var(--color-sheet-number);
+}
+
+.cm-calcout-percent {
+  color: var(--color-sheet-percent);
+}
+
+.cm-calcout-line-reference {
+  font-weight: var(--fw-medium);
+  color: var(--color-sheet-line-reference);
+}
+
+.cm-calcout-variable-definition {
+  font-weight: var(--fw-semibold);
+  color: var(--color-sheet-variable-definition);
+}
+
+.cm-calcout-variable-reference {
+  color: var(--color-sheet-variable-reference);
+}
+
+.cm-calcout-function-definition {
+  font-weight: var(--fw-semibold);
+  font-style: italic;
+  color: var(--color-sheet-function-definition);
+}
+
+.cm-calcout-function-call,
+.cm-calcout-parameter {
+  font-style: italic;
+}
+
+.cm-calcout-function-call {
+  color: var(--color-sheet-function-call);
+}
+
+.cm-calcout-parameter {
+  color: var(--color-sheet-parameter);
+}
+
+.cm-calcout-label {
+  font-weight: var(--fw-semibold);
+  color: var(--color-sheet-label);
+}
+
+.cm-calcout-label-separator {
+  color: var(--color-sheet-label-separator);
+}
+
+.cm-calcout-equals-binding,
+.cm-calcout-equals-result {
+  margin-inline: var(--sp-1);
+}
+
+.cm-calcout-equals-binding {
+  color: var(--color-sheet-equals-binding);
+}
+
+.cm-calcout-equals-result {
+  font-weight: var(--fw-semibold);
+  color: var(--color-sheet-equals-result);
+}
+
+.cm-calcout-aggregate {
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-semibold);
+  font-variant-caps: all-small-caps;
+  line-height: 1;
+  color: var(--color-sheet-aggregate);
+  letter-spacing: var(--ls-caps);
+}
+
+.cm-calcout-operator {
+  margin-inline: var(--sp-2);
+  color: var(--color-sheet-operator);
+}
+
+.cm-calcout-operator-word {
+  color: var(--color-sheet-operator-word);
+}
+
+.cm-calcout-paren {
+  color: var(--color-sheet-paren);
+}
+
+.cm-calcout-comma {
+  color: var(--color-sheet-comma);
+}
+
+.cm-calcout-colon {
+  color: var(--color-sheet-colon);
+}
+
+.cm-calcout-prose {
+  font-weight: var(--fw-normal);
+  color: var(--color-sheet-prose);
+}
+
+.cm-calcout-island-prose {
+  font-weight: var(--fw-normal);
+  color: var(--color-sheet-island-prose);
+}
+
+.cm-calcout-silenced {
+  font-style: italic;
+  color: var(--color-sheet-silenced);
+}
+
+.cm-calcout-invalid {
+  color: var(--color-sheet-invalid);
+}
+
+.cm-calcout-unknown {
+  color: var(--color-sheet-unknown);
+}
+
+.cm-calcout-unresolved {
+  color: var(--color-sheet-unresolved);
+}

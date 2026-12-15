@@ -1,0 +1,281 @@
+.root {
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  gap: var(--sp-3);
+
+  min-height: 0;
+  padding-block: var(--sp-5) 0;
+  padding-inline: max(var(--sp-3), env(safe-area-inset-left)) var(--sp-3);
+}
+
+.actions {
+  display: flex;
+  gap: var(--sp-2);
+  align-items: center;
+  justify-content: space-between;
+
+  padding-block-end: var(--sp-3);
+  padding-inline: var(--sp-2);
+}
+
+.mark {
+  display: none;
+}
+
+.back-to-sheet {
+  display: none;
+}
+
+.new-sheet {
+  min-height: 2.25rem;
+  border-color: var(--color-brand-border);
+  color: var(--color-brand-ink);
+  background-color: var(--color-field-bg);
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--color-brand-tint);
+    }
+  }
+}
+
+/* CSS Modules does not hash `@property` names, so these names have the `calcout-` prefix. */
+@property --calcout-fade-start {
+  inherits: false;
+  /* stylelint-disable-next-line length-zero-no-unit -- @property <length> requires a unit */
+  initial-value: 0px;
+  syntax: "<length>";
+}
+
+@property --calcout-fade-end {
+  inherits: false;
+  /* stylelint-disable-next-line length-zero-no-unit -- @property <length> requires a unit */
+  initial-value: 0px;
+  syntax: "<length>";
+}
+
+.list {
+  --fade-size: 1.5rem;
+
+  scroll-padding-block: var(--fade-size);
+
+  overflow-y: auto;
+  display: grid;
+  gap: var(--sp-1);
+  align-content: start;
+
+  min-height: 0;
+  margin: 0;
+  margin-block: -1rem;
+  padding: 0;
+  padding-block: 1rem;
+
+  list-style: none;
+
+  @supports (animation-timeline: scroll()) {
+    mask:
+      linear-gradient(black, black) no-clip subtract,
+      linear-gradient(to bottom, black, transparent) 0 0 / 100% var(--calcout-fade-start) no-repeat
+        no-clip,
+      linear-gradient(to bottom, transparent, black) 0 100% / 100% var(--calcout-fade-end) no-repeat
+        no-clip;
+    animation:
+      reveal-fade-start linear both,
+      hide-fade-end linear both;
+    animation-timeline: scroll(self block);
+    animation-range:
+      0 var(--fade-size),
+      calc(100% - var(--fade-size)) 100%;
+  }
+}
+
+@keyframes reveal-fade-start {
+  to {
+    --calcout-fade-start: var(--fade-size);
+  }
+}
+
+@keyframes hide-fade-end {
+  from {
+    --calcout-fade-end: var(--fade-size);
+  }
+}
+
+/* A grid item has `min-width: auto` by default. Without this rule a long row pushes Delete out of the pane. */
+.item {
+  min-width: 0;
+}
+
+.placeholder-row {
+  display: flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding-inline: var(--sp-2);
+}
+
+.placeholder-title {
+  block-size: 1rem;
+}
+
+.placeholder-row:nth-child(4n + 1) .placeholder-title {
+  inline-size: 72%;
+}
+
+.placeholder-row:nth-child(4n + 2) .placeholder-title {
+  inline-size: 54%;
+}
+
+.placeholder-row:nth-child(4n + 3) .placeholder-title {
+  inline-size: 64%;
+}
+
+.placeholder-row:nth-child(4n + 4) .placeholder-title {
+  inline-size: 46%;
+}
+
+.empty {
+  padding-block: var(--sp-4);
+  font-size: var(--fs-s);
+  color: var(--color-text-tertiary);
+}
+
+.row-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--sp-1);
+}
+
+.inactive-row {
+  display: flex;
+  gap: var(--sp-1);
+  align-items: center;
+
+  padding-block: var(--sp-1);
+  padding-inline: var(--sp-1);
+  border: 1px solid transparent;
+
+  color: var(--color-text-secondary);
+
+  transition: background-color var(--duration-fast) var(--easing-standard);
+
+  & .row-actions {
+    display: none;
+  }
+
+  &:focus-within {
+    color: var(--color-text-primary);
+    background-color: var(--color-row-hover-bg);
+
+    & .row-actions {
+      display: flex;
+    }
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--color-text-primary);
+      background-color: var(--color-row-hover-bg);
+
+      & .row-actions {
+        display: flex;
+      }
+    }
+  }
+}
+
+.open-sheet {
+  cursor: pointer;
+
+  overflow: hidden;
+  flex: 1;
+
+  min-width: 0;
+  padding-block: var(--sp-2);
+  padding-inline: var(--sp-2);
+  border: 1px solid transparent;
+
+  font: inherit;
+  font-size: var(--fs-m);
+  color: inherit;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  background-color: transparent;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: -1px;
+  }
+}
+
+.active-row {
+  position: relative;
+
+  display: flex;
+  gap: var(--sp-1);
+  align-items: center;
+
+  padding-block: var(--sp-1);
+  padding-inline: var(--sp-1);
+  border: 1px solid var(--color-brand-border);
+
+  color: var(--color-brand-ink);
+
+  background-color: var(--color-brand-tint);
+
+  & .row-action {
+    color: inherit;
+  }
+}
+
+.title {
+  overflow: hidden;
+  flex: 1;
+
+  min-width: 0;
+  padding-block: var(--sp-2);
+  padding-inline: var(--sp-2);
+  border: 1px solid transparent;
+
+  font: inherit;
+  font-size: var(--fs-m);
+  font-weight: var(--fw-semibold);
+  color: inherit;
+  text-overflow: ellipsis;
+
+  background-color: transparent;
+
+  &::placeholder {
+    color: inherit;
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    border-color: var(--color-brand-ink);
+    background-color: var(--color-field-bg);
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 1px;
+  }
+}
+
+@media (width <= 40rem) {
+  .root {
+    padding-inline: max(var(--sp-5), env(safe-area-inset-left))
+      max(var(--sp-5), env(safe-area-inset-right));
+  }
+
+  .back-to-sheet {
+    display: inline-flex;
+  }
+}
+
+@media (width <= 19rem) {
+  .wordmark {
+    display: none;
+  }
+
+  .mark {
+    display: inline-flex;
+  }
+}

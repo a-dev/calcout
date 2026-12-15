@@ -1,0 +1,36 @@
+.root {
+  gap: var(--sp-1);
+
+  padding: var(--sp-1);
+  border: 1px solid var(--color-panel-outline);
+  border-radius: var(--rounded-m);
+
+  background-color: var(--color-panel-hover-bg);
+
+  corner-shape: var(--corner-m);
+}
+
+.item {
+  color: var(--color-text-on-panel);
+
+  &[data-pressed] {
+    border-color: var(--color-panel-border);
+    color: var(--color-text-on-panel-primary);
+    background-color: var(--color-panel-bg);
+    box-shadow: var(--shadow-raised);
+
+    @media (forced-colors: active) {
+      border-color: highlight;
+      color: highlighttext;
+      forced-color-adjust: none;
+      background-color: highlight;
+    }
+  }
+
+  @media (hover: hover) {
+    &:hover:not([data-disabled], [data-pressed]) {
+      color: var(--color-text-on-panel-primary);
+      background-color: var(--color-theme-toggle-hover-bg);
+    }
+  }
+}

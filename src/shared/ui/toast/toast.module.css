@@ -1,0 +1,212 @@
+/* CSS Modules does not hash `@property` names, so this name has the `calcout-` prefix. */
+@property --calcout-toast-ring-angle {
+  inherits: false;
+  initial-value: 360deg;
+  syntax: "<angle>";
+}
+
+@layer ui {
+  .viewport-fixed {
+    position: fixed;
+    z-index: 50;
+    inset-block-end: calc(var(--sp-5) + env(safe-area-inset-bottom));
+    inset-inline-end: calc(var(--sp-5) + env(safe-area-inset-right));
+
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--sp-3);
+
+    width: min(
+      24rem,
+      calc(100% - var(--sp-7) - env(safe-area-inset-left) - env(safe-area-inset-right))
+    );
+
+    &:focus-visible {
+      outline: 2px solid var(--color-focus-ring);
+      outline-offset: 4px;
+    }
+  }
+
+  .viewport-inline {
+    display: grid;
+    gap: var(--sp-1);
+  }
+
+  .viewport-fixed:empty,
+  .viewport-inline:empty {
+    display: none;
+  }
+
+  .root {
+    position: relative;
+
+    border: 1px solid var(--color-border-subtle);
+
+    font-size: var(--fs-s);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-snug);
+    color: var(--color-text-on-panel);
+
+    transition:
+      opacity var(--duration-normal) var(--easing-standard),
+      transform var(--duration-normal) var(--easing-standard);
+
+    &:focus-visible {
+      outline: 2px solid var(--color-focus-ring);
+      outline-offset: 2px;
+    }
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      transform: translateY(var(--sp-3));
+      opacity: 0;
+    }
+
+    /* Base UI keeps a toast over the limit in the list. Remove it from the flow so that it leaves no gap. */
+    &[data-limited] {
+      display: none;
+    }
+
+    &[data-swiping] {
+      transition: none;
+    }
+  }
+
+  .content {
+    display: flex;
+    gap: var(--sp-3);
+    align-items: center;
+    justify-content: space-between;
+
+    min-width: 0;
+  }
+
+  .message {
+    min-width: 0;
+    margin: 0;
+  }
+
+  .close {
+    cursor: pointer;
+
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+
+    inline-size: var(--tap-target);
+    block-size: var(--tap-target);
+    padding: 0;
+    border: 0;
+
+    color: var(--color-panel-icon);
+
+    background-color: transparent;
+
+    transition:
+      color var(--duration-fast) var(--easing-standard),
+      background-color var(--duration-fast) var(--easing-standard);
+
+    &:focus-visible {
+      outline: 2px solid var(--color-focus-ring);
+      outline-offset: 2px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-text-on-panel-primary);
+        background-color: var(--color-panel-hover-bg);
+      }
+    }
+  }
+
+  .size-m {
+    max-width: 32rem;
+    padding-block: var(--sp-4);
+    padding-inline: var(--sp-5) var(--sp-4);
+  }
+
+  .size-s {
+    align-self: flex-end;
+
+    width: max-content;
+    max-width: 100%;
+    padding-block: var(--sp-2);
+    padding-inline: var(--sp-4);
+  }
+
+  .placement-fixed {
+    border-color: var(--color-panel-border);
+    background-color: var(--color-panel-bg);
+    box-shadow: var(--shadow-floating);
+  }
+
+  .placement-inline {
+    margin-block: var(--sp-1);
+    background-color: var(--color-state-muted-bg);
+  }
+
+  .root[data-ring]::before {
+    pointer-events: none;
+    content: "";
+
+    position: absolute;
+    inset: -1px;
+
+    padding: 1px;
+    border-radius: inherit;
+
+    background: conic-gradient(
+      from 0deg,
+      var(--color-panel-focus-ring) var(--calcout-toast-ring-angle),
+      transparent 0
+    );
+
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+
+    animation: ring-drain var(--_toast-timeout, 5000ms) var(--easing-linear) forwards;
+
+    corner-shape: inherit;
+  }
+
+  .root[data-expanded]::before,
+  .root[data-paused]::before {
+    animation-play-state: paused;
+  }
+
+  @media (width <= 40rem) {
+    .viewport-fixed {
+      inset-inline: calc(var(--sp-5) + env(safe-area-inset-left))
+        calc(var(--sp-5) + env(safe-area-inset-right));
+      width: auto;
+    }
+
+    .size-s {
+      align-self: center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .root {
+      transition: none;
+    }
+
+    .root[data-ring]::before {
+      display: none;
+      animation: none;
+    }
+  }
+
+  @keyframes ring-drain {
+    from {
+      --calcout-toast-ring-angle: 360deg;
+    }
+
+    to {
+      --calcout-toast-ring-angle: 0deg;
+    }
+  }
+}

@@ -1,0 +1,93 @@
+---
+import { borders } from "#styles";
+import styles from "./help.module.css";
+---
+
+<h3 class={styles.ruleTitle} id="nothing-leaves">
+  Your Sheets stay in your browser
+</h3>
+<p class={styles.body}>
+  Each Library stays inside one browser profile on one device. Calcout never uploads your Sheets or
+  syncs them across browsers or devices. To move Sheets to another device or send someone a copy,
+  create a Share link or download an Export File.
+</p>
+
+<h3 class={styles.ruleTitle} id="where-sheets-live">
+  Automatic saves
+</h3>
+<p class={styles.body}>
+  Calcout writes every edit to IndexedDB as you type, so there is no Save command. Press{" "}
+  <kbd class:list={[styles.kbd, borders.roundedXs]}>Cmd/Ctrl-S</kbd> to download the open Sheet as
+  an Export File. Calcout keeps no separate copy outside your browser, so exported files are the
+  only copies that survive clearing site data.
+</p>
+
+<h3 class={styles.ruleTitle} id="two-tabs">
+  Editing the same Sheet in two tabs
+</h3>
+<p class={styles.body}>
+  Open tabs in the same browser profile share one Library, while each tab keeps its own editor. When
+  two tabs edit the same Sheet at once, Calcout preserves both versions instead of combining them.
+  The later save opens as a new Sheet whose Title ends with "(conflict copy)", and Calcout shows a
+  Toast.
+</p>
+
+<h3 class={styles.ruleTitle} id="installing">
+  Installing Calcout
+</h3>
+<p class={styles.body}>
+  Installing Calcout can make your browser less likely to clear stored Sheets when device storage
+  runs low. Open "About" to check your Storage status and use the install option when your browser
+  provides one.
+</p>
+<p class={styles.body}>
+  On iPhone and iPad, open the browser's Share menu and choose "Add to Home Screen". Because storage
+  retention rules vary across browsers, download an Export File for any Sheets you cannot afford to
+  lose.
+</p>
+
+<h3 class={styles.ruleTitle} id="import-export">
+  Exporting and importing Sheets
+</h3>
+<p class={styles.body}>
+  Choose "Download" in "Sheet actions" to save the open Sheet, or "Export Library" under "Backups
+  &amp; import" in About to save all your Sheets in one JSON Export File.
+</p>
+<p class={styles.body}>
+  To bring Sheets back from an Export File, open "About", choose the file under "Import", and
+  confirm with the import button. Calcout validates the entire file before adding anything. Calcout
+  imports each Sheet as a new Sheet in your Library and leaves existing Sheets untouched, so
+  importing the same file twice adds a second copy with the same Title.
+</p>
+
+<h3 class={styles.ruleTitle} id="export-format">
+  The Export File format
+</h3>
+<p class={styles.body}>
+  Every Export File contains at least one Sheet and a{" "}
+  <code class:list={[styles.inlineCode, borders.roundedXs]}>schema</code> integer that lets other
+  tools check format compatibility. Timestamps include the full date, time, and time zone, as in{" "}
+  <code class:list={[styles.inlineCode, borders.roundedXs]}>2026-07-20T09:11:00.000Z</code>.
+</p>
+<p class={styles.body}>
+  Calcout preserves JSON fields it does not recognize. When Sheets in a Library hold different
+  values for the same unknown file-level field, "Export Library" uses the value from the first
+  Sheet. See the{" "}
+  <a
+    class:list={[styles.link, borders.roundedXs]}
+    href="https://github.com/a-dev/calcout/blob/main/docs/format.md"
+  >
+    versioned format reference
+  </a>{" "}
+  for the complete specification.
+</p>
+
+<h3 class={styles.ruleTitle} id="refused-files">
+  When a file requires a newer version of Calcout
+</h3>
+<p class={styles.body}>
+  When an Export File uses a higher{" "}
+  <code class:list={[styles.inlineCode, borders.roundedXs]}>schema</code> version than your copy of
+  Calcout supports, Calcout stops the import and shows both version numbers. Update Calcout, then
+  import the file again.
+</p>

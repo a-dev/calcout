@@ -1,0 +1,131 @@
+@layer ui {
+  .root {
+    cursor: pointer;
+    user-select: none;
+
+    display: inline-flex;
+    gap: var(--sp-2);
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid transparent;
+
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-tight);
+
+    outline: 0;
+
+    transition:
+      background-color var(--duration-fast) var(--easing-standard),
+      color var(--duration-fast) var(--easing-standard),
+      border-color var(--duration-fast) var(--easing-standard);
+
+    &:focus-visible {
+      outline: 2px solid var(--color-focus-ring);
+      outline-offset: 2px;
+    }
+
+    &[data-disabled] {
+      pointer-events: none;
+      color: var(--color-text-on-panel-secondary);
+    }
+  }
+
+  .size-xs {
+    height: 1.75rem;
+    padding-inline: var(--sp-3);
+    font-size: var(--fs-xs);
+  }
+
+  .size-s {
+    height: var(--tap-target);
+    padding-inline: var(--sp-4);
+    font-size: var(--fs-s);
+  }
+
+  .size-m {
+    height: 2.5rem;
+    padding-inline: var(--sp-5);
+    font-size: var(--fs-m);
+  }
+
+  .size-icon-s {
+    width: var(--tap-target);
+    height: var(--tap-target);
+    padding: 0;
+    font-size: var(--fs-l);
+  }
+
+  .size-icon-m {
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    font-size: var(--fs-2xl);
+  }
+
+  .variant-ghost {
+    color: var(--color-text-on-panel);
+    background-color: transparent;
+
+    &[data-pressed] {
+      color: var(--color-text-on-panel-primary);
+      background-color: var(--color-panel-highlight);
+    }
+
+    &:active:not([data-disabled]) {
+      background-color: var(--color-panel-disabled-bg);
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        color: var(--color-text-primary);
+        background-color: var(--color-panel-hover-bg);
+      }
+    }
+  }
+
+  .variant-outline {
+    border-color: var(--color-panel-outline);
+    color: var(--color-text-primary);
+    background-color: transparent;
+
+    &[data-pressed] {
+      border-color: var(--color-panel-border);
+      background-color: var(--color-panel-bg);
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        border-color: var(--color-panel-highlight);
+        background-color: var(--color-panel-hover-bg);
+      }
+    }
+  }
+
+  .variant-soft {
+    color: var(--color-text-on-panel);
+    background-color: var(--color-panel-bg);
+
+    &[data-pressed] {
+      color: var(--color-text-on-panel-primary);
+      background-color: var(--color-panel-outline);
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--color-toggle-soft-hover-bg);
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .variant-ghost[data-pressed],
+    .variant-outline[data-pressed],
+    .variant-soft[data-pressed] {
+      border-color: highlight;
+      color: highlighttext;
+      forced-color-adjust: none;
+      background-color: highlight;
+    }
+  }
+}

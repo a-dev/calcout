@@ -1,0 +1,116 @@
+---
+import {
+  ArrowUpIcon,
+  DatabaseIcon,
+  HardDrivesIcon,
+  ShareNetworkIcon,
+  ShieldCheckIcon,
+  TrashIcon,
+} from "@phosphor-icons/react";
+
+import { borders } from "#styles";
+import { withBase } from "@/shared/lib/routing";
+
+import Guide from "./help/guide.astro";
+import styles from "./help/help.module.css";
+import YourData from "./help/your-data.astro";
+
+const contents = [
+  { id: "storage", label: "Browser storage", icon: HardDrivesIcon },
+  { id: "sharing", label: "Copies you share", icon: ShareNetworkIcon },
+  { id: "deletion", label: "Deleting data", icon: TrashIcon },
+  { id: "your-data", label: "Your data", icon: DatabaseIcon },
+];
+---
+
+<Guide
+  title="Privacy"
+  intro="Calcout runs and stores your Sheets in your browser. Nothing leaves your device unless you export a file or share a link."
+  contents={contents}
+>
+  <ShieldCheckIcon slot="illustration" size={144} weight="duotone" aria-hidden="true" />
+
+  <section class={styles.section} aria-labelledby="storage">
+    <h2 class={styles.sectionTitle} id="storage">
+      Browser storage
+    </h2>
+    <p class={styles.body}>
+      Your browser downloads Calcout from the site host, checks for updates, and stores the app,
+      Help, and Privacy in its offline cache. Calcout has no application server or user accounts,
+      and it collects no analytics or telemetry.
+    </p>
+    <p class={styles.body}>
+      Calcout saves your Library in IndexedDB inside your current browser profile. It uses
+      localStorage to remember your Theme, Sort order, and last open Sheet. Anyone with access to
+      your browser profile can read your Library.
+    </p>
+    <a class:list={[styles.topicReturn, styles.link]} href="#topics">
+      <ArrowUpIcon size={16} aria-hidden="true" /> Back to contents
+    </a>
+  </section>
+
+  <section class={styles.section} aria-labelledby="sharing">
+    <h2 class={styles.sectionTitle} id="sharing">
+      Copies you share
+    </h2>
+    <p class={styles.body}>
+      Copying a Sheet, Result, password, or Share link writes it to your clipboard. Check where you
+      paste it, especially on devices that sync clipboards across computers and phones.
+    </p>
+    <p class={styles.body}>
+      Calcout writes Export Files as plain JSON, so anyone who receives an Export File can read
+      every Sheet in it.
+    </p>
+    <p class={styles.body}>
+      A Share link holds a copy of one Sheet after{" "}
+      <code class:list={[styles.inlineCode, borders.roundedXs]}>#</code> in the URL. Browsers omit
+      the <code class:list={[styles.inlineCode, borders.roundedXs]}>#</code> fragment when
+      requesting the page from the site host. Anyone with a Plain link can read that copy.
+    </p>
+    <p class={styles.body}>
+      "Generate" downloads a word list on first use and picks seven words on your device. Calcout
+      caches the list and does not save the password. "Share sheet securely" encrypts the copy in a
+      Protected link using a password of at least 15 characters. Send the password separately from
+      the link, because anyone with both can open the Sheet and Calcout cannot recover a lost
+      password. Once the recipient imports the Sheet, anyone who can open their Library can read
+      that copy without the password. See{" "}
+      <a class:list={[styles.link, borders.roundedXs]} href={withBase("help/#sharing")}>
+        Sharing by link in Help
+      </a>
+      .
+    </p>
+    <a class:list={[styles.topicReturn, styles.link]} href="#topics">
+      <ArrowUpIcon size={16} aria-hidden="true" /> Back to contents
+    </a>
+  </section>
+
+  <section class={styles.section} aria-labelledby="deletion">
+    <h2 class={styles.sectionTitle} id="deletion">
+      Deleting data
+    </h2>
+    <p class={styles.body}>
+      Export any Sheets you want to keep before deleting data. Confirming "Delete sheet" removes one
+      Sheet permanently. "Clean library" removes all Sheets from this browser profile after
+      confirmation and leaves one blank Sheet. It keeps your settings and offline cache. To remove
+      all Sheets, your Theme and Sort order, and the offline cache together, clear the site's data
+      in your browser.
+    </p>
+    <p class={styles.body}>
+      Editing or deleting a Sheet in your Library leaves existing Share links working, and copies in
+      downloaded Export Files, messages, and other Libraries stay intact.
+    </p>
+    <a class:list={[styles.topicReturn, styles.link]} href="#topics">
+      <ArrowUpIcon size={16} aria-hidden="true" /> Back to contents
+    </a>
+  </section>
+
+  <section class={styles.section} aria-labelledby="your-data">
+    <h2 class={styles.sectionTitle} id="your-data">
+      Your data
+    </h2>
+    <YourData />
+    <a class:list={[styles.topicReturn, styles.link]} href="#topics">
+      <ArrowUpIcon size={16} aria-hidden="true" /> Back to contents
+    </a>
+  </section>
+</Guide>

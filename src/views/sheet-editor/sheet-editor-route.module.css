@@ -1,0 +1,78 @@
+.shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+
+  height: 100dvh;
+  min-height: 0;
+}
+
+.root {
+  display: grid;
+  grid-row: 2;
+  grid-template-columns: minmax(var(--library-width-min), var(--library-width-max)) minmax(0, 1fr);
+
+  height: 100%;
+  min-height: 0;
+}
+
+.library-pane {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+
+  min-width: 0;
+  min-height: 0;
+  border-inline-end: 1px solid var(--color-border-subtle);
+
+  background-color: var(--color-surface-bg);
+}
+
+.sheet-pane {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  background-color: var(--color-sheet-bg);
+}
+
+.library-footer {
+  position: relative;
+
+  display: grid;
+
+  min-height: calc(var(--tap-target) + var(--sp-5) + env(safe-area-inset-bottom));
+  padding-block: var(--sp-3) calc(var(--sp-3) + env(safe-area-inset-bottom));
+  padding-inline: max(var(--sp-3), env(safe-area-inset-left))
+    max(var(--sp-3), env(safe-area-inset-right));
+
+  @media (width <= 40rem) {
+    padding-inline: max(var(--sp-5), env(safe-area-inset-left))
+      max(var(--sp-5), env(safe-area-inset-right));
+  }
+}
+
+.demo-button {
+  justify-self: start;
+  margin-block-end: var(--sp-2);
+  color: var(--logo-bg);
+}
+
+@media (width <= 40rem) {
+  .root {
+    display: block;
+  }
+
+  .library-pane,
+  .sheet-pane {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .library-pane {
+    border-inline-end: 0;
+  }
+
+  .root[data-layout="library"] .sheet-pane,
+  .root[data-layout="sheet"] .library-pane {
+    display: none;
+  }
+}

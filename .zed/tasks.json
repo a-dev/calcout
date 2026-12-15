@@ -1,0 +1,146 @@
+[
+  {
+    "label": "verify",
+    "command": "bun",
+    "args": ["run", "verify"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "all",
+    "allow_concurrent_runs": false
+  },
+  {
+    "label": "typecheck",
+    "command": "bun",
+    "args": ["run", "typecheck"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "all",
+    "allow_concurrent_runs": true
+  },
+  {
+    "label": "lint",
+    "command": "bun",
+    "args": ["run", "lint"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "all",
+    "allow_concurrent_runs": true
+  },
+  {
+    "label": "lint:boundaries",
+    "command": "bun",
+    "args": ["run", "boundaries"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "all",
+    "allow_concurrent_runs": true
+  },
+  {
+    "label": "lint:css",
+    "command": "bun",
+    "args": ["run", "stylelint"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "all",
+    "allow_concurrent_runs": true
+  },
+  {
+    "label": "lint:css --fix",
+    "command": "bun",
+    "args": ["run", "stylelint:fix"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "all",
+    "allow_concurrent_runs": false
+  },
+  {
+    "label": "format",
+    "command": "bun",
+    "args": ["run", "format"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "all",
+    "allow_concurrent_runs": false
+  },
+  {
+    "label": "format:check",
+    "command": "bun",
+    "args": ["run", "format:check"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "all",
+    "allow_concurrent_runs": true
+  },
+  {
+    "label": "test:node",
+    "command": "bun",
+    "args": ["run", "test"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "all",
+    "allow_concurrent_runs": true
+  },
+  {
+    "label": "test:browser",
+    "command": "bun",
+    "args": ["run", "test:browser"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "all",
+    "allow_concurrent_runs": true
+  },
+  {
+    "label": "test:e2e",
+    "command": "bun",
+    "args": ["run", "test:e2e"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "all",
+    "allow_concurrent_runs": true
+  },
+  {
+    "label": "test:watch",
+    "command": "bun",
+    "args": ["run", "test:watch"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "all",
+    "allow_concurrent_runs": false
+  },
+  {
+    "label": "test:current_file",
+    "command": "node",
+    "args": ["./node_modules/vitest/vitest.mjs", "run", "$ZED_FILE"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "all",
+    "allow_concurrent_runs": true
+  },
+  {
+    "label": "test:current_folder",
+    "command": "node",
+    "args": ["./node_modules/vitest/vitest.mjs", "run", "$ZED_DIRNAME"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "all",
+    "allow_concurrent_runs": true
+  },
+  {
+    "label": "css:verify",
+    "command": "bun",
+    "args": ["run", "css:verify"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "all",
+    "allow_concurrent_runs": false
+  },
+  {
+    "label": "build",
+    "command": "bun",
+    "args": ["run", "build"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "all",
+    "allow_concurrent_runs": false
+  },
+  {
+    "label": "dev",
+    "command": "bun",
+    "args": ["run", "dev"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "all",
+    "allow_concurrent_runs": false
+  },
+  {
+    "label": "storybook",
+    "command": "bun",
+    "args": ["run", "storybook"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "all",
+    "allow_concurrent_runs": false
+  }
+]

@@ -1,0 +1,97 @@
+/* basic palette https://coolors.co/007cbe-00af54-ffd639-fe4a49-7209b7-2e3138 */
+
+/*
+ * ⛔ DO NOT CHANGE THE COLOUR PALETTE. STRICTLY PROHIBITED.
+ *
+ * The ramps below are fixed: no step may be re-tuned, renamed, added, or
+ * removed, and no family may be introduced or dropped. This is not a
+ * "prefer not to" — it is a hard rule, and a change here is reverted, not
+ * reviewed.
+ *
+ * Everything the design needs is expressed one layer up, in `colors.css`:
+ * semantic roles pick steps from these ramps (and, where a role needs a value
+ * between two steps, derive it with `color-mix()` over them). If a role looks
+ * wrong, fix the role — never the paint.
+ */
+
+:root {
+  /* gray */
+  --color-gray-10: oklch(99.1% 0.001 287.33deg);
+  --color-gray-20: oklch(98.2% 0.001 287.32deg);
+  --color-gray-50: oklch(96.5% 0.003 286.81deg);
+  --color-gray-100: oklch(92.2% 0.005 275.1deg);
+  --color-gray-200: oklch(84.5% 0.012 269.58deg);
+  --color-gray-300: oklch(76.7% 0.018 271.21deg);
+  --color-gray-400: oklch(69.9% 0.023 268.36deg);
+  --color-gray-500: oklch(62% 0.027 267.79deg);
+  --color-gray-600: oklch(54.5% 0.022 265.87deg);
+  --color-gray-700: oklch(46.7% 0.019 266.13deg);
+  --color-gray-800: oklch(38.8% 0.017 272.34deg);
+  --color-gray-900: oklch(31.3% 0.013 267.13deg);
+  --color-gray-950: oklch(22.6% 0.008 264.4deg);
+
+  /* blue */
+  --color-blue-50: oklch(95.6% 0.021 259.2deg);
+  --color-blue-100: oklch(91.3% 0.042 257.13deg);
+  --color-blue-200: oklch(82.6% 0.089 252.4deg);
+  --color-blue-300: oklch(74% 0.143 245.94deg);
+  --color-blue-400: oklch(65.3% 0.157 242.8deg);
+  --color-blue-500: oklch(56.3% 0.136 242.92deg); /* primary blue */
+  --color-blue-600: oklch(48% 0.116 242.9deg);
+  --color-blue-700: oklch(39.4% 0.096 243.46deg);
+  --color-blue-800: oklch(30.8% 0.074 242.85deg);
+  --color-blue-900: oklch(22.2% 0.054 243.44deg);
+  --color-blue-950: oklch(17.6% 0.043 244.03deg);
+
+  /* red */
+  --color-red-50: oklch(96.7% 0.016 17.55deg);
+  --color-red-100: oklch(93.4% 0.033 17.81deg);
+  --color-red-200: oklch(86.2% 0.073 18.69deg);
+  --color-red-300: oklch(79.8% 0.114 20.56deg);
+  --color-red-400: oklch(73.5% 0.16 22.23deg);
+  --color-red-500: oklch(66.8% 0.217 25.52deg); /* primary red */
+  --color-red-600: oklch(57% 0.23 29.24deg);
+  --color-red-700: oklch(46.2% 0.186 29.28deg);
+  --color-red-800: oklch(35.3% 0.142 29.44deg);
+  --color-red-900: oklch(25.3% 0.102 28.86deg);
+  --color-red-950: oklch(19.7% 0.081 29.23deg);
+
+  /* green */
+  --color-green-50: oklch(94.7% 0.087 152.03deg);
+  --color-green-100: oklch(90.3% 0.172 151.24deg);
+  --color-green-200: oklch(81.2% 0.22 150.78deg);
+  --color-green-300: oklch(73.7% 0.199 150.88deg);
+  --color-green-400: oklch(66% 0.178 150.78deg); /* primary green */
+  --color-green-500: oklch(56.9% 0.153 150.94deg);
+  --color-green-600: oklch(48.6% 0.131 150.82deg);
+  --color-green-700: oklch(39.3% 0.107 150.64deg);
+  --color-green-800: oklch(30.8% 0.083 150.87deg);
+  --color-green-900: oklch(21.7% 0.058 151.37deg);
+  --color-green-950: oklch(17.1% 0.046 150.59deg);
+
+  /* yellow */
+  --color-yellow-50: oklch(97.5% 0.028 86.62deg);
+  --color-yellow-100: oklch(93.9% 0.071 87.75deg);
+  --color-yellow-200: oklch(88.6% 0.167 93.31deg); /* primary yellow */
+  --color-yellow-300: oklch(79.3% 0.162 93.87deg);
+  --color-yellow-400: oklch(69.8% 0.143 94.09deg);
+  --color-yellow-500: oklch(60.4% 0.124 93.91deg);
+  --color-yellow-600: oklch(50.9% 0.104 94.52deg);
+  --color-yellow-700: oklch(42.2% 0.086 94.13deg);
+  --color-yellow-800: oklch(32.8% 0.067 94.73deg);
+  --color-yellow-900: oklch(23.3% 0.048 94.37deg);
+  --color-yellow-950: oklch(17.6% 0.036 93.21deg);
+
+  /* purple */
+  --color-purple-50: oklch(97.5% 0.014 299.92deg);
+  --color-purple-100: oklch(93.5% 0.038 302.52deg);
+  --color-purple-200: oklch(86.8% 0.077 302.59deg);
+  --color-purple-300: oklch(79.6% 0.123 302.64deg);
+  --color-purple-400: oklch(73.2% 0.166 303.19deg);
+  --color-purple-500: oklch(66.3% 0.217 303.43deg);
+  --color-purple-600: oklch(59.5% 0.268 303.7deg);
+  --color-purple-700: oklch(52.9% 0.27 304.07deg);
+  --color-purple-800: oklch(44.7% 0.228 304.02deg); /* primary purple */
+  --color-purple-900: oklch(29.7% 0.151 304.22deg);
+  --color-purple-950: oklch(22.1% 0.113 303.78deg);
+}

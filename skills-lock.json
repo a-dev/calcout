@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "css-modules": {
+      "commit": "20e5f5fe86b3e33e9a17ae61cffa0aea102adea6",
+      "computedHash": "5a21a2dbc369903ba5fe764b6daad2bf7c7f90b8475b6949f659339e0b413f5e",
+      "skillPath": "skills/frontend/css-modules/SKILL.md",
+      "source": "a-dev/skills",
+      "sourceType": "github"
+    },
+    "css-modules-setup": {
+      "commit": "20e5f5fe86b3e33e9a17ae61cffa0aea102adea6",
+      "computedHash": "2b8c814638cc96a8dc998b0094c1f705f8abe590ce609f249b0aada0d1232402",
+      "skillPath": "skills/frontend/css-modules-setup/SKILL.md",
+      "source": "a-dev/skills",
+      "sourceType": "github"
+    },
+    "feature-sliced-design": {
+      "commit": "5e95aaebb84541742686e56352b7569acf4306f1",
+      "computedHash": "1e0cac31c1e579545f055b6585ada1a3d75ee5ed91052addc6e9a49ec63d674b",
+      "skillPath": "feature-sliced-design/SKILL.md",
+      "source": "feature-sliced/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

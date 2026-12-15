@@ -1,0 +1,10 @@
+---
+import Layout from "@/app/layout.astro";
+import { SheetEditorRoute } from "@/views/sheet-editor";
+---
+
+<Layout>
+  <SheetEditorRoute client:only="react">
+    <SheetEditorRoute slot="fallback" />
+  </SheetEditorRoute>
+</Layout>

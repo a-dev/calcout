@@ -1,0 +1,40 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "typescript",
+    "unicorn",
+    "oxc",
+    "import",
+    "vitest"
+  ],
+  "options": {
+    "typeAware": true,
+    "typeCheck": true
+  },
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "import/first": "error",
+    "eqeqeq": "error",
+    "vitest/no-restricted-matchers": [
+      "error",
+      {
+        "toMatchSnapshot": "Use explicit fixture expectations; snapshots are forbidden at Seam 1."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "tests/css-modules/invalid-class.ts"
+      ],
+      "rules": {
+        "no-unused-expressions": "off"
+      }
+    }
+  ],
+  "env": {
+    "builtin": true
+  }
+}

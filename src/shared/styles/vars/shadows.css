@@ -1,0 +1,11 @@
+:root {
+  --shadow-raised:
+    0 1px 2px light-dark(oklch(22.6% 0.008 264.4deg / 6%), oklch(0% 0 0deg / 32%)),
+    0 1px 1px -0.5px light-dark(oklch(22.6% 0.008 264.4deg / 4%), oklch(0% 0 0deg / 22%));
+  --shadow-floating:
+    0 4px 8px -2px light-dark(oklch(22.6% 0.008 264.4deg / 10%), oklch(0% 0 0deg / 42%)),
+    0 2px 4px -2px light-dark(oklch(22.6% 0.008 264.4deg / 6%), oklch(0% 0 0deg / 28%));
+  --shadow-modal:
+    0 16px 32px -8px light-dark(oklch(22.6% 0.008 264.4deg / 18%), oklch(0% 0 0deg / 58%)),
+    0 4px 12px -4px light-dark(oklch(22.6% 0.008 264.4deg / 10%), oklch(0% 0 0deg / 36%));
+}

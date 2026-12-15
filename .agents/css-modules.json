@@ -1,0 +1,122 @@
+{
+  "$schema": "./css-modules-harness/assets/css-modules.compact.schema.json",
+  "format": "css-modules-compact",
+  "version": 1,
+  "preset": "astro@1",
+  "appRoot": ".",
+  "styles": {
+    "root": "src/shared/styles",
+    "alias": "#styles",
+    "globalStylesheet": "src/shared/styles/index.css"
+  },
+  "sharedApi": {
+    "entryPoint": "src/shared/styles/index.ts",
+    "modules": [
+      {
+        "name": "utils",
+        "export": "utils",
+        "path": "src/shared/styles/utils.module.css",
+        "layer": "atoms",
+        "publicClasses": ["visually-hidden", "placeholder"]
+      },
+      {
+        "name": "borders",
+        "export": "borders",
+        "path": "src/shared/styles/borders.module.css",
+        "layer": "atoms",
+        "publicClasses": [
+          "rounded-xs",
+          "rounded-s",
+          "rounded-m",
+          "rounded-l",
+          "rounded-s-squircle",
+          "rounded-m-squircle",
+          "rounded-l-squircle"
+        ]
+      }
+    ],
+    "admissionRule": {
+      "strategy": "second-semantic-consumer"
+    }
+  },
+  "layers": {
+    "order": ["reset", "base", "atoms", "ui"],
+    "ownership": [
+      {
+        "glob": "src/shared/styles/*.module.css",
+        "layer": "atoms"
+      },
+      {
+        "glob": "src/shared/ui/**/*.module.css",
+        "layer": "ui"
+      }
+    ],
+    "localModules": {
+      "strategy": "unlayered"
+    },
+    "importantPolicy": "No application !important without a documented integration exception."
+  },
+  "composition": "markup",
+  "colors": {
+    "paletteFiles": ["src/shared/styles/vars/palette.css"],
+    "semanticFiles": [
+      "src/shared/styles/vars/colors.css",
+      "src/shared/styles/semantic-tokens.css",
+      "src/shared/styles/vars/shadows.css"
+    ],
+    "themeOwner": "src/shared/lib/theme/theme-preference.ts",
+    "themeAttribute": "data-theme",
+    "modes": ["light", "dark", "system"]
+  },
+  "checks": "warn",
+  "runtimeVerification": {
+    "entry": "bun run storybook (shared/ui primitives in isolation) and bun run dev (real app screens)",
+    "themes": ["light", "dark", "system"],
+    "viewports": ["narrow", "wide"],
+    "interactions": ["hover", "focus", "press", "keyboard"],
+    "states": [
+      "disabled",
+      "loading",
+      "pressed",
+      "open",
+      "starting-style",
+      "ending-style"
+    ],
+    "preferences": ["reduced-motion"]
+  },
+  "exceptions": [
+    {
+      "kind": "rule",
+      "rule": "css-modules/semantic-token-resolves",
+      "scope": "src/**/*.module.css",
+      "match": "token --rounded-",
+      "reason": "--rounded-* are shape tokens from src/shared/styles/vars/shape.css, not color tokens."
+    },
+    {
+      "kind": "rule",
+      "rule": "css-modules/custom-property-style-only",
+      "scope": ".storybook/**",
+      "reason": "Storybook documentation scaffolding, not production UI."
+    },
+    {
+      "kind": "rule",
+      "rule": "css-modules/custom-property-style-only",
+      "scope": "src/**/*.stories.tsx",
+      "reason": "Storybook stories, not production UI."
+    },
+    {
+      "kind": "rule",
+      "rule": "css-modules/no-descendant-type",
+      "scope": "src/shared/ui/logo/logo.module.css",
+      "match": "selector svg",
+      "reason": "The SVG is injected with dangerouslySetInnerHTML, so it cannot own a class."
+    },
+    {
+      "kind": "rule",
+      "rule": "css-modules/no-descendant-type",
+      "scope": "src/views/sheet-editor/code-mirror-editor.module.css",
+      "match": "selector br",
+      "reason": "CodeMirror injects the <br> after a widget Line; the app does not render it."
+    }
+  ]
+}

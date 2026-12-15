@@ -1,0 +1,47 @@
+.root {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+}
+
+.header {
+  padding-block: var(--sp-3);
+  padding-inline: var(--sp-5);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.title {
+  inline-size: 10rem;
+  block-size: 2rem;
+}
+
+.lines {
+  display: grid;
+  gap: var(--sp-3);
+  align-content: start;
+  padding: var(--sp-5);
+}
+
+.line {
+  block-size: 1.25rem;
+
+  &:nth-child(5n + 1) {
+    inline-size: 38%;
+  }
+
+  &:nth-child(5n + 2) {
+    inline-size: 56%;
+  }
+
+  &:nth-child(5n + 3) {
+    inline-size: 24%;
+  }
+
+  &:nth-child(5n + 4) {
+    inline-size: 48%;
+  }
+
+  &:nth-child(5n + 5) {
+    inline-size: 32%;
+  }
+}

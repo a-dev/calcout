@@ -1,0 +1,19 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "calcout-dev",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["run", "dev"],
+      "url": "http://localhost:4321",
+      "port": 4321
+    },
+    {
+      "name": "calcout-storybook",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["run", "storybook", "--", "--no-open"],
+      "url": "http://localhost:6006",
+      "port": 6006
+    }
+  ]
+}

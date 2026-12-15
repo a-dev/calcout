@@ -1,0 +1,43 @@
+@layer atoms {
+  .rounded-xs {
+    border-radius: var(--rounded-xs);
+
+    corner-shape: var(--corner-xs);
+  }
+
+  .rounded-s {
+    border-radius: var(--rounded-s);
+
+    corner-shape: var(--corner-s);
+  }
+
+  .rounded-m {
+    border-radius: var(--rounded-m);
+
+    corner-shape: var(--corner-m);
+  }
+
+  .rounded-l {
+    border-radius: var(--rounded-l);
+
+    corner-shape: var(--corner-l);
+  }
+
+  .rounded-s-squircle {
+    border-radius: var(--rounded-s-squircle);
+
+    corner-shape: var(--corner-squircle);
+  }
+
+  .rounded-m-squircle {
+    border-radius: var(--rounded-m-squircle);
+
+    corner-shape: var(--corner-squircle);
+  }
+
+  .rounded-l-squircle {
+    border-radius: var(--rounded-l-squircle);
+
+    corner-shape: var(--corner-squircle);
+  }
+}
