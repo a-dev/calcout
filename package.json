@@ -31,7 +31,7 @@
     "test:mutation": "stryker run",
     "test:watch": "node ./node_modules/vitest/vitest.mjs",
     "typecheck": "bun run check:astro && tsc --noEmit",
-    "verify": "bun run typecheck && bun run lint && bun run boundaries && bun run format:check && bun run test && bun run test:browser && bun run test:e2e && bun run build && bun run css:verify",
+    "verify": "bun run build && bun run css:generate && bun run typecheck && bun run lint && bun run boundaries && bun run format:check && bun run test && bun run test:browser && bun run test:e2e && bun run css:types",
     "stylelint": "stylelint \"**/*.css\"",
     "stylelint:fix": "stylelint \"**/*.css\" --fix",
     "update:interactive": "npx npm-check-updates --interactive -u --packageManager bun --format group --cooldown 2"

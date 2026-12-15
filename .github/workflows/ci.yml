@@ -36,7 +36,7 @@ jobs:
       - run: bunx playwright install --with-deps chromium
       - name: Set build date from checked-out commit
         run: echo "CALCOUT_BUILD_DATE=$(git show -s --format=%cI HEAD)" >> "$GITHUB_ENV"
-      # verify ends with `bun run build`, so dist/ holds the tested production build.
+      # verify builds first so CSS module declarations exist before typecheck; the e2e step rebuilds dist/, so it holds the tested production build.
       - run: bun run verify
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/configure-pages@v6
