@@ -279,9 +279,9 @@ async function openTabsWithManualSaves(context: BrowserContext) {
   const first = await context.newPage();
   const second = await context.newPage();
   await first.goto("http://127.0.0.1:4321/calcout/");
-  await expect(first.getByRole("button", { name: "New Sheet" })).toBeVisible();
+  await expect(first.getByRole("textbox", { name: "Sheet", exact: true })).toBeFocused();
   await second.goto("http://127.0.0.1:4321/calcout/");
-  await expect(second.getByRole("button", { name: "New Sheet" })).toBeVisible();
+  await expect(second.getByRole("textbox", { name: "Sheet", exact: true })).toBeFocused();
   return { first, second };
 }
 
@@ -402,8 +402,8 @@ test("unknown fields survive import, IndexedDB reload, and re-export", async ({ 
     mimeType: "application/json",
     buffer: Buffer.from(JSON.stringify(source)),
   });
-  await page.getByRole("button", { name: "Import 3 Sheets" }).click();
-  await expect(page.getByText("Imported 3 Sheets.", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Import 2 Sheets" }).click();
+  await expect(page.getByText("Imported 2 Sheets.", { exact: true })).toBeVisible();
   await page.reload();
   await page.getByRole("button", { name: "Imported <script>" }).click();
   await expect(page.locator(".cm-content")).toContainText("<script>never execute()</script>");

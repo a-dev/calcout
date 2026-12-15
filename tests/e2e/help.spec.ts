@@ -88,6 +88,7 @@ test("About separates Privacy from Help and offers two ways to close", async ({ 
 test("About opens Help from the keyboard", async ({ page }) => {
   await page.setViewportSize({ width: 1180, height: 800 });
   await page.goto("/calcout/");
+  await expect(page.getByRole("textbox", { name: "Sheet", exact: true })).toBeFocused();
   await expect(page.locator("footer").getByRole("link", { name: "Help" })).toHaveCount(0);
   await page.locator("footer").getByRole("button", { name: "About" }).press("Enter");
   const help = page.getByRole("dialog").getByRole("link", { name: "Open Help" });

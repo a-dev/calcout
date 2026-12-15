@@ -5,6 +5,8 @@ import { SheetEditorRoute } from "@/views/sheet-editor";
 
 <Layout>
   <SheetEditorRoute client:only="react">
-    <SheetEditorRoute slot="fallback" />
+    <div slot="fallback" inert style="display: contents">
+      <SheetEditorRoute />
+    </div>
   </SheetEditorRoute>
 </Layout>

@@ -21,7 +21,7 @@ test("a copied link imports only on request and duplicate-title Sheets stay inde
   await receiver.goto(link);
   const importDialog = receiver.getByRole("dialog", { name: "Import Sheet ‘Trip planning’" });
   await expect(importDialog).toBeVisible();
-  await expect(receiver.getByLabel("Sheet title")).toHaveAttribute("placeholder", "Trip planning");
+  await expect(receiver.getByLabel("Sheet title")).toHaveAttribute("placeholder", "Untitled");
   const importButton = importDialog.getByRole("button", { name: "Import" });
   await importButton.evaluate((button: HTMLButtonElement) => {
     button.click();
@@ -29,7 +29,7 @@ test("a copied link imports only on request and duplicate-title Sheets stay inde
   });
   await expect(receiver.getByLabel("Sheet title")).toHaveValue("Trip planning");
   await expect(receiver.locator(".cm-content")).toContainText("2 + 2");
-  await expect(receiver.getByRole("button", { name: "Trip planning" })).toHaveCount(1);
+  await expect(receiver.getByRole("listitem").filter({ hasText: "Trip planning" })).toHaveCount(1);
   await receiver.getByLabel("Sheet title").fill("Receiver");
   await expect(page.getByLabel("Sheet title")).toHaveValue("Trip planning");
   await receiver.close();

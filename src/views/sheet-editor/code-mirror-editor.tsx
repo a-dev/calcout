@@ -106,7 +106,7 @@ export function CodeMirrorEditor({
           keymap.of([...defaultKeymap, ...historyKeymap]),
           history(),
           EditorView.lineWrapping,
-          EditorView.contentAttributes.of({ "aria-label": "Sheet" }),
+          EditorView.contentAttributes.of({ "aria-label": "Sheet", tabindex: "0" }),
           highlightActiveLine(),
           evaluationExtension(displaySettingsRef.current),
           lineNumberExtension(displaySettingsRef.current.lineNumbers === true),

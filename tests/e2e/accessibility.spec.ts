@@ -22,6 +22,9 @@ async function boot(page: Page, theme: Theme) {
   await page.addInitScript((value) => localStorage.setItem("calcout-theme", value), theme);
   await page.goto("/calcout/");
   await expect(page.locator(".cm-content")).toBeVisible();
+  const backToLibrary = page.getByRole("button", { name: "Back to Library" });
+  if (await backToLibrary.isVisible()) await backToLibrary.click();
+  await page.getByRole("button", { name: "Load demo sheet" }).click();
   await expect(page.locator(".cm-calcout-result").first()).toBeVisible();
 
   const toast = page.locator('[role="alertdialog"]');
@@ -107,7 +110,7 @@ test("focus order reads Library → Sheet header → editor at the wide layout",
   await page.locator("body").click({ position: { x: 2, y: 2 } });
 
   const reached: string[] = [];
-  for (let step = 0; step < 16; step += 1) {
+  for (let step = 0; step < 24; step += 1) {
     await page.keyboard.press("Tab");
     reached.push(
       await page.evaluate(() => {
