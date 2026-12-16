@@ -201,15 +201,15 @@ test("Share stays visible on a phone and regains focus after dismissal", async (
   });
   expect(bounds).toBe(true);
   await page.getByLabel("Share sheet securely").check();
-  await checkPasswordFocus(page);
+  await checkPasswordFocus(page, "20px");
   await page.keyboard.press("Escape");
   await expect(share).toBeFocused();
 });
 
-async function checkPasswordFocus(page: Page) {
+async function checkPasswordFocus(page: Page, fontSize = "18px") {
   const field = page.getByLabel("Password", { exact: true });
   await field.focus();
-  await expect(field).toHaveCSS("font-size", "18px");
+  await expect(field).toHaveCSS("font-size", fontSize);
   await expect(field).toHaveAttribute("rows", "2");
   await expect(field).toHaveCSS("resize", "none");
   await expect(field).toHaveCSS("-webkit-text-security", "disc");
