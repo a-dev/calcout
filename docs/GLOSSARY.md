@@ -149,7 +149,7 @@ The phone layout. Calcout shows the Library pane and the Sheet pane one at a tim
 _Avoid_: Mobile view, compact mode
 
 **Toast**:
-A message from Calcout. A message that requires action stays above the panes. A confirmation shows briefly at the bottom.
+A message from Calcout. A message that requires action stays above the panes. The install suggestion and brief confirmations appear at the bottom.
 _Avoid_: Notice, banner, alert, snackbar, notification
 
 **Update Toast**:

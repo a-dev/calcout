@@ -74,15 +74,14 @@ export const FixedOverLimit: Story = {
   },
 };
 
-export const InlineWithAction: Story = {
-  name: "Inline — action, expiring",
+export const InstallCalcout: Story = {
+  name: "Fixed — Install Calcout",
   args: {
-    placement: "inline",
+    placement: "fixed",
     toasts: [
       {
         message:
           "Some browsers are more likely to grant persistent storage after you install Calcout.",
-        placement: "inline",
         action: { label: "Install Calcout", run: () => undefined },
       },
     ],

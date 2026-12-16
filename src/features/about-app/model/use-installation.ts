@@ -62,7 +62,6 @@ export function useInstallation(storageIsEvictable: boolean): Installation {
       durabilityNudgeShown.current = true;
       showToast(
         "Some browsers are more likely to grant persistent storage after you install Calcout. On iPhone or iPad, choose Share → Add to Home Screen.",
-        { placement: "inline" },
       );
       return;
     }
@@ -72,7 +71,6 @@ export function useInstallation(storageIsEvictable: boolean): Installation {
     showToast(
       "Some browsers are more likely to grant persistent storage after you install Calcout.",
       {
-        placement: "inline",
         action: {
           label: "Install Calcout",
           run: () => showPrompt(capturedPrompt),
