@@ -9,6 +9,31 @@ import { withBase } from "@/shared/lib/routing";
 type Props = { title: string; description: string };
 
 const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const home = new URL(withBase(""), Astro.site).href;
+const image = new URL(withBase("calcout-og-image.png"), Astro.site).href;
+const imageAlt =
+  "Calcout: a private notepad calculator in your browser. Share a sheet by link. No account required. Coffee and bagels total 27.00.";
+const structuredData = {
+  "@context": "https://schema.org",
+  url: canonical,
+  description,
+  image,
+  inLanguage: "en",
+  ...(canonical === home
+    ? {
+        "@type": "WebApplication",
+        name: "Calcout",
+        applicationCategory: "UtilitiesApplication",
+        operatingSystem: "Any",
+        isAccessibleForFree: true,
+      }
+    : {
+        "@type": "WebPage",
+        name: title,
+        isPartOf: { "@type": "WebSite", name: "Calcout", url: home },
+      }),
+};
 ---
 
 <meta charset="utf-8" />
@@ -21,21 +46,25 @@ const { title, description } = Astro.props;
 <meta name="theme-color" content="#f9f9fa" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1a1c20" media="(prefers-color-scheme: dark)" />
 <link rel="icon" href={withBase("favicon.ico")} />
-<link rel="icon" type="image/svg+xml" href={withBase("favicon.svg")} />
-<link rel="apple-touch-icon" href={withBase("icons/apple-touch-icon.png")} />
+<link rel="icon" type="image/png" sizes="48x48" href={withBase("icons/favicon-48.png")} />
+<link rel="icon" type="image/svg+xml" sizes="any" href={withBase("favicon.svg")} />
+<link rel="apple-touch-icon" sizes="180x180" href={withBase("icons/apple-touch-icon.png")} />
+<link rel="sitemap" type="application/xml" href={withBase("sitemap.xml")} />
 <link rel="manifest" href={withBase("manifest.webmanifest")} />
 <SEO
   title={title}
   description={description}
+  canonical={canonical}
+  robotsExtras="max-image-preview:large"
   openGraph={{
-    basic: { title, type: "website", image: withBase("calcout-og-image.png") },
+    basic: { title, type: "website", image, url: canonical },
+    optional: { description, siteName: "Calcout" },
+    image: { type: "image/png", width: 1200, height: 630, alt: imageAlt },
   }}
-  twitter={{ creator: "@a_dev0" }}
-  extend={{
-    meta: [
-      { name: "twitter:image", content: withBase("calcout-og-image.png") },
-      { name: "twitter:title", content: title },
-      { name: "twitter:description", content: description },
-    ],
-  }}
+  twitter={{ card: "summary_large_image", creator: "@a_dev0", title, description, image, imageAlt }}
+/>
+<script
+  type="application/ld+json"
+  is:inline
+  set:html={JSON.stringify(structuredData).replaceAll("<", "\\u003c")}
 />

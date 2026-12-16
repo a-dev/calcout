@@ -7,7 +7,6 @@ const logo = readFileSync(new URL("../src/assets/logo.svg", import.meta.url), "u
 const [tile, zero] = Array.from(logo.matchAll(/<path [^>]* d="([^"]+)"/g), (match) => match[1]);
 if (!tile || !zero) throw new Error("Expected tile and zero paths in logo.svg");
 
-const PAPER = "#f3f3f5";
 const browser = await chromium.launch();
 const page = await browser.newPage({ colorScheme: "light" });
 for (const file of ["palette", "colors"]) {
@@ -36,7 +35,6 @@ const [ACCENT, lightIcon, darkIcon] = await page.evaluate(() => {
 });
 await page.close();
 if (!ACCENT || !lightIcon || !darkIcon) throw new Error("Missing brand colors");
-const INK = "#2e3138";
 
 const MARK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Calcout"><path fill="${ACCENT}" fill-rule="evenodd" d="${tile}Z${zero}"/></svg>`;
 const fallback = MARK.replace(ACCENT, lightIcon);
@@ -95,28 +93,11 @@ function appleTouch(size: number) {
   return `<body style="background:${ACCENT}">${glyph(Math.round(size * 0.5))}</body>`;
 }
 
-function ogCard() {
-  return `<body style="background:${PAPER};font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;display:block;box-sizing:border-box;padding:0 88px">
-    <div style="display:flex;gap:56px;align-items:center;height:100%">
-      <div style="flex:0 0 auto">${MARK.replace("<svg ", `<svg width="200" height="200" `)}</div>
-      <div style="min-width:0">
-        <div style="font-size:80px;font-weight:600;letter-spacing:-0.02em;color:${INK};line-height:1.05">Calcout</div>
-        <div style="font-size:34px;color:${INK};opacity:.62;margin-top:18px;line-height:1.35">
-          A notepad calculator that runs entirely in your browser.<br>Exact decimals, offline, no server, no account.
-        </div>
-        <div style="margin-top:38px;font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:30px;color:${INK};opacity:.55">
-          3 coffees at 4.50 &nbsp;<span style="color:${ACCENT};opacity:1">= 13.50</span>
-        </div>
-      </div>
-    </div>
-  </body>`;
-}
-
 await shoot(plain(192), 192, 192, "icons/icon-192.png");
 await shoot(plain(512), 512, 512, "icons/icon-512.png");
 await shoot(maskable(512), 512, 512, "icons/icon-512-maskable.png");
 await shoot(appleTouch(180), 180, 180, "icons/apple-touch-icon.png");
-await shoot(ogCard(), 1200, 630, "calcout-og-image.png");
+await shoot(plain(48, fallback), 48, 48, "icons/favicon-48.png");
 
 /* Chromium cannot export ICO. An ICO entry can hold a full PNG, so the file is a 6-byte header, one 16-byte entry, and the PNG bytes. */
 const png32 = await shoot(plain(32, fallback), 32, 32);
