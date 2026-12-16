@@ -124,6 +124,8 @@ Tabs share storage. Each tab has its own editor. Tabs send updates on a `Broadca
 
 ## About
 
+On narrow screens, the “?” button in the bottom-right corner of the Sheet pane opens About.
+
 About has two columns. The left column has Help, feature links, Privacy, the source, the license, and the author credit. The right column has Theme, the Storage status with offline and install information, and "Backups & import".
 
 - About offers installation when the browser supports it. On iOS, it tells the user to use "Add to Home Screen".

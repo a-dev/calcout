@@ -260,6 +260,10 @@
 }
 
 @media (width <= 40rem) {
+  .new-sheet {
+    font-size: var(--fs-l);
+  }
+
   .root {
     padding-inline: max(var(--sp-5), env(safe-area-inset-left))
       max(var(--sp-5), env(safe-area-inset-right));

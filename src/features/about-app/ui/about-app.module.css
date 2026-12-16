@@ -292,6 +292,10 @@
 }
 
 @media (width <= 40rem) {
+  .trigger {
+    font-size: var(--fs-l);
+  }
+
   .layout {
     grid-template-columns: minmax(0, 1fr);
   }

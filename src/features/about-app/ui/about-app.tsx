@@ -1,4 +1,4 @@
-import { useState, type ReactElement } from "react";
+import type { ReactElement } from "react";
 
 import {
   ArrowSquareOutIcon,
@@ -27,6 +27,8 @@ import { cx, borders, utils } from "#styles";
 import styles from "./about-app.module.css";
 
 type AboutAppProps = {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
   onExportLibrary: (() => void) | undefined;
   storageStatus: StorageStatus;
   storageNearlyFull: boolean;
@@ -51,14 +53,15 @@ const FEATURES = [
 ] as const;
 
 export function AboutApp({
+  open,
+  onOpenChange,
   onExportLibrary,
   storageStatus,
   storageNearlyFull,
   onRequestPersistence,
 }: AboutAppProps): ReactElement {
-  const [open, setOpen] = useState(false);
   const installation = useInstallation();
-  const close = () => setOpen(false);
+  const close = () => onOpenChange(false);
   const canRequest =
     REQUESTABLE.includes(storageStatus) && typeof navigator.storage?.persist === "function";
   const denied = storageStatus === "denied";
@@ -80,19 +83,13 @@ export function AboutApp({
       <button
         className={cx(styles.trigger, borders.roundedM)}
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => onOpenChange(true)}
       >
         <InfoIcon className={styles.triggerIcon} size={ICON_SIZE} aria-hidden="true" />
         <span className={styles.triggerLabel}>About</span>
         <CaretRightIcon size={14} aria-hidden="true" />
       </button>
-      <Dialog
-        open={open}
-        classNames={{ popup: styles.popup }}
-        onOpenChange={(value) => {
-          if (!value) close();
-        }}
-      >
+      <Dialog open={open} classNames={{ popup: styles.popup }} onOpenChange={onOpenChange}>
         <div className={styles.layout}>
           <div className={styles.learn}>
             <div className={styles.identityBlock}>

@@ -56,7 +56,30 @@
   color: var(--logo-bg);
 }
 
+.sheet-about {
+  display: none;
+}
+
 @media (width <= 40rem) {
+  .sheet-pane {
+    position: relative;
+  }
+
+  .sheet-about {
+    position: absolute;
+    right: max(var(--sp-5), env(safe-area-inset-right));
+    bottom: calc(var(--sp-5) + env(safe-area-inset-bottom));
+
+    display: inline-flex;
+
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: 50%;
+
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-semibold);
+  }
+
   .root {
     display: block;
   }

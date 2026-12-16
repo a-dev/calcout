@@ -26,6 +26,7 @@ type Layout = "library" | "sheet";
 export function SheetEditorRoute(): ReactElement {
   const library = useLibrary();
   const [layout, setLayout] = useState<Layout>("sheet");
+  const [aboutOpen, setAboutOpen] = useState(false);
   const filterRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -169,6 +170,8 @@ export function SheetEditorRoute(): ReactElement {
                 Load demo sheet
               </Button>
               <AboutApp
+                open={aboutOpen}
+                onOpenChange={setAboutOpen}
                 onExportLibrary={library.sheets.length > 0 ? exportLibrary : undefined}
                 storageStatus={library.storageStatus}
                 storageNearlyFull={library.storageNearlyFull}
@@ -188,6 +191,17 @@ export function SheetEditorRoute(): ReactElement {
                 onExportSheet={() => exportSheet(selected)}
               />
             )}
+            {!loading && selected !== null ? (
+              <Button
+                className={styles.sheetAbout}
+                variant="secondary"
+                size="icon-s"
+                aria-label="About"
+                onClick={() => setAboutOpen(true)}
+              >
+                ?
+              </Button>
+            ) : null}
           </div>
         </section>
       </div>

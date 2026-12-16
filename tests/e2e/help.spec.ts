@@ -140,15 +140,21 @@ test("a large pasted Line keeps its word operators and Result", async ({ context
   await expect(editor.locator(".cm-calcout-result")).toHaveText("601");
 });
 
-test("narrow layout exposes About and Help from the Library, not the Sheet header", async ({
-  page,
-}) => {
+test("narrow layout opens About from the Sheet and Library", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/calcout/");
   const about = page.locator("footer").getByRole("button", { name: "About" });
+  const sheetAbout = page.locator('[data-pane="sheet"]').getByRole("button", { name: "About" });
   await expect(about).toBeHidden();
+  await expect(sheetAbout).toHaveText("?");
+  await sheetAbout.click();
+  await expect(page.getByRole("dialog", { name: "About Calcout" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(sheetAbout).toBeFocused();
   await page.getByRole("button", { name: "Back to Library" }).click();
-  await expect(about).toBeVisible();
+  await expect(sheetAbout).toBeHidden();
+  await expect(about).toHaveCSS("font-size", "18px");
+  await expect(page.getByRole("button", { name: "New Sheet" })).toHaveCSS("font-size", "18px");
   await expect(page.getByRole("banner").getByRole("link", { name: "Help" })).toHaveCount(0);
   await about.click();
   await expect(page.getByRole("dialog").getByRole("link", { name: "Open Help" })).toBeVisible();

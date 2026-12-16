@@ -145,7 +145,7 @@
 
 @media (width <= 40rem) {
   .root :global(.cm-scroller) {
-    padding-block-end: var(--sp-8);
+    padding-block-end: calc(var(--sp-8) + var(--sp-5) + env(safe-area-inset-bottom));
   }
 
   .root :global(.cm-line) {
