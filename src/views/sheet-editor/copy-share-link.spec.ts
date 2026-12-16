@@ -61,7 +61,7 @@ describe("startCopy", () => {
     const started = startCopy(request({ secure: true, password: PASSWORD }));
     expect(write).toHaveBeenCalledOnce();
     expect(await copy(started)).toEqual({ kind: "copied" });
-    expect(await (await item!.items["text/plain"])!.text()).toMatch(`${ORIGIN}/#secret=v1.`);
+    expect(await (await item!.items["text/plain"])!.text()).toMatch(`${ORIGIN}/#4`);
   });
 
   it("prepares a protected link when pending clipboard items are unsupported", async () => {
@@ -88,9 +88,13 @@ describe("awaitCopy errors", () => {
 
   it("reports a link that is too long", async () => {
     stubClipboard({ writeText: vi.fn<(text: string) => Promise<void>>() });
-    expect(await copy(startCopy(request({ sheet: createSheet("🧮".repeat(400)) })))).toBe(
-      "ShareLinkTooLong",
-    );
+    expect(
+      await copy(
+        startCopy(
+          request({ sheet: createSheet(Array.from({ length: 2000 }, (_, i) => i).join(",")) }),
+        ),
+      ),
+    ).toBe("ShareLinkTooLong");
   });
 
   it("reports unavailable Web Crypto", async () => {

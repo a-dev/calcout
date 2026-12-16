@@ -4,7 +4,6 @@ import { describe, expect, test } from "vitest";
 import { createSheet, importExportFile, serializeExportFile } from "../../src/entities/sheet";
 import {
   createSecretShareLink,
-  decodeShareSnapshot,
   decryptSecretShareLink,
   ShareCryptoUnavailableError,
   ShareLinkAuthenticationError,
@@ -98,23 +97,6 @@ describe("Export File validation messages", () => {
 });
 
 describe("Share link messages", () => {
-  const encode = (value: unknown) => new TextEncoder().encode(JSON.stringify(value));
-
-  test.each([null, {}, { ...file, sheets: [] }, { ...file, sheets: [sheet, sheet] }])(
-    "requires exactly one Sheet (case %#)",
-    (value) => {
-      expect(messageOf(() => decodeShareSnapshot(encode(value)))).toBe(
-        "A share link must contain exactly one Sheet.",
-      );
-    },
-  );
-
-  test("passes importer messages through", () => {
-    expect(messageOf(() => decodeShareSnapshot(encode(withSheet({ id: 1 }))))).toBe(
-      "Sheet 1: id must be a string.",
-    );
-  });
-
   test("keeps the protected link and error class messages", async () => {
     await expect(
       Effect.runPromise(

@@ -1,6 +1,8 @@
 import { Effect } from "effect";
+import { deflateRawSync } from "node:zlib";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { DEMO_SHEET_SOURCE } from "./demo-sheet";
 import {
   createPlainShareLink,
   createSecretShareLink,
@@ -13,7 +15,7 @@ import {
   ShareLinkTooLongError,
   SharePasswordTooShortError,
 } from "./share-link";
-import { createSheet, serializeExportFile } from "./sheet";
+import { createSheet, sheetSource } from "./sheet";
 
 const origin = "https://example.test";
 const root = `${origin}/calcout/`;
@@ -29,11 +31,11 @@ describe("share links", () => {
     const sheet = {
       ...createSheet("月 🧮\nπ = 3.14"),
       title: "თბილისი <budget>",
-      display: { moneyMode: true },
+      display: { moneyMode: true, lineNumbers: true, fontSize: 24 },
     };
 
     const link = createPlainShareLink({ sheet, origin: `${origin}/old?query#secret=v1.AA` });
-    expect(link).toMatch(/^https:\/\/example\.test\/calcout\/#sheet=v1\.[A-Za-z0-9_-]+$/);
+    expect(link).toMatch(/^https:\/\/example\.test\/calcout\/#[23][A-Za-z0-9_-]+$/);
     const result = readShareLink(link);
     expect(result).toMatchObject({
       kind: "plain",
@@ -63,33 +65,50 @@ describe("share links", () => {
   it("accepts canonical binary framing for a protected link", () => {
     const bytes = new Uint8Array(45).fill(255);
     const payload = Buffer.from(bytes).toString("base64url");
-    expect(readShareLink(`${root}#secret=v1.${payload}`)).toEqual({ kind: "secret", bytes });
+    expect(readShareLink(`${root}#4${payload}`)).toEqual({ kind: "secret", bytes });
   });
 
-  it.each([
-    "sheet=v1.",
-    "sheet=v1._w",
-    "secret=v1.A",
-    "secret=v1._w==",
-    "secret=v1._x",
-    "secret=v1._-4",
-    "secret=v2.AA",
-    "secret=v1.AA&sheet=v1.AA",
-    "help&sheet=v1.AA",
-  ])("rejects %s", (fragment) => {
-    expect(readShareLink(`${root}#${fragment}`)).toEqual({ kind: "invalid" });
+  it.each(["0_w", "1", "1_w", "2e30", "3AA", "4A", "4_w==", "4_x", "4_-4", "4AA&0AA"])(
+    "rejects %s",
+    (fragment) => {
+      expect(readShareLink(`${root}#${fragment}`)).toEqual({ kind: "invalid" });
+    },
+  );
+
+  it("ignores retired link formats", () => {
+    expect(readShareLink(`${root}#sheet=v1.AA`)).toEqual({ kind: "unrelated" });
+    expect(readShareLink(`${root}#secret=v1.AA`)).toEqual({ kind: "unrelated" });
   });
 
-  it("rejects valid JSON files containing more than one Sheet", () => {
-    const file = serializeExportFile([createSheet(), createSheet()]);
-    const payload = Buffer.from(JSON.stringify(file)).toString("base64url");
-    expect(readShareLink(`${root}#sheet=v1.${payload}`)).toEqual({ kind: "invalid" });
+  it("uses raw UTF-8 for short text and compresses the Demo Sheet", () => {
+    vi.stubEnv("BASE_URL", "/calcout/");
+    expect(createPlainShareLink({ sheet: createSheet("2 + 2"), origin })).toBe(`${root}#0MiArIDI`);
+    const link = createPlainShareLink({ sheet: createSheet(DEMO_SHEET_SOURCE), origin });
+    expect(link.startsWith(`${root}#1`)).toBe(true);
+    expect(link.length).toBeLessThan(1000);
+    const result = readShareLink(link);
+    if (result.kind !== "plain") throw new Error("Expected a plain link");
+    expect(sheetSource(result.sheet)).toBe(DEMO_SHEET_SOURCE);
   });
+
+  it.each(["x".repeat(262145), "\n".repeat(10000)])(
+    "limits expansion before creating Lines (case %#)",
+    (source) => {
+      const payload = deflateRawSync(source).toString("base64url");
+      expect(readShareLink(`${root}#1${payload}`)).toEqual({ kind: "invalid" });
+      expect(() => createPlainShareLink({ sheet: createSheet(source), origin })).toThrow(
+        ShareLinkTooLongError,
+      );
+    },
+  );
 
   it("checks the absolute URL length on send and receive", () => {
-    expect(() => createPlainShareLink({ sheet: createSheet("🧮".repeat(400)), origin })).toThrow(
-      ShareLinkTooLongError,
-    );
+    expect(() =>
+      createPlainShareLink({
+        sheet: createSheet(Array.from({ length: 2000 }, (_, i) => i).join(",")),
+        origin,
+      }),
+    ).toThrow(ShareLinkTooLongError);
     const link = createPlainShareLink({ sheet: createSheet(), origin });
     const url = new URL(link);
     url.search = "a".repeat(2_000);
@@ -143,9 +162,28 @@ describe("protected share links", () => {
     ]);
   });
 
+  it("compresses before encrypting and restores settings and blank Lines", async () => {
+    const source = DEMO_SHEET_SOURCE + "\n".repeat(1000);
+    const sheet = {
+      ...createSheet(source),
+      title: "Demo",
+      display: { moneyMode: true, lineNumbers: true, fontSize: 21 },
+    };
+    const link = await Effect.runPromise(createSecretShareLink({ sheet, origin, password }));
+    expect(link.length).toBeLessThan(1200);
+    const result = readShareLink(link);
+    if (result.kind !== "secret") throw new Error("Expected a protected link");
+    const restored = await Effect.runPromise(
+      decryptSecretShareLink({ bytes: result.bytes, password }),
+    );
+    expect(sheetSource(restored)).toBe(source);
+    expect(restored.display).toEqual(sheet.display);
+    expect(restored.title).toBe(sheet.title);
+  });
+
   it("checks password length and URL budget before using Web Crypto", async () => {
     const sheet = createSheet();
-    const oversized = createSheet("🧮".repeat(400));
+    const oversized = createSheet(Array.from({ length: 2000 }, (_, i) => i).join(","));
     vi.stubGlobal("crypto", undefined);
     await expect(
       Effect.runPromise(createSecretShareLink({ sheet, origin, password: "short" })),
@@ -180,7 +218,7 @@ describe("protected share links", () => {
 
   it("fails a payload that decrypts to no Sheet with ShareLinkMalformed", async () => {
     vi.spyOn(crypto.subtle, "decrypt").mockResolvedValueOnce(
-      new TextEncoder().encode("not json").buffer,
+      new TextEncoder().encode("\x02not json").buffer,
     );
     const error = await Effect.runPromise(
       Effect.flip(decryptSecretShareLink({ bytes: new Uint8Array(45), password })),

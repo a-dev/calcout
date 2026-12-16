@@ -112,6 +112,8 @@ Tabs share storage. Each tab has its own editor. Tabs send updates on a `Broadca
 
 - The Share dialog makes a Plain link or a Protected link.
 - The link holds a copy of the Sheet in the URL fragment. Later edits do not change the link.
+- Share links contain the source text, Title, and display settings. Import creates fresh timestamps and IDs. Use an Export File to preserve additional metadata.
+- Calcout uses raw DEFLATE when it shortens the snapshot, before encryption for Protected links. A snapshot can contain up to 256 KiB of uncompressed data and 10,000 Lines.
 - A link has a maximum of 2,000 characters. If the Sheet is too large, Calcout shows a message and does not copy the link.
 - "Generate" makes a password of seven random words from the EFF long word list. It uses Web Crypto and puts spaces between the words. Calcout loads the list when the user first selects "Generate" and caches it for offline use.
 - The password field starts at two lines and grows with its text, in browsers that support CSS autosizing. A typed password is hidden. A generated password is visible. A toggle shows or hides it, and a count shows its length.

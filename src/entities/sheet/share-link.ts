@@ -1,18 +1,19 @@
 import { Data, Effect } from "effect";
 
 import { withBase } from "../../shared/lib/routing";
-import { importExportFile, serializeExportFile, type Sheet } from "./sheet";
+import { encodeSnapshot, decodeSnapshot } from "./share-snapshot";
+import type { Sheet } from "./sheet";
 
 const MAX_SHARE_URL_LENGTH = 2_000;
-const SHARE_LINK_VERSION = "v1";
+const SECRET_MODE = 4;
 const MIN_PASSWORD_LENGTH = 15;
 const SALT_LENGTH = 16;
 const NONCE_LENGTH = 12;
 const TAG_LENGTH = 16;
 const HEADER_LENGTH = SALT_LENGTH + NONCE_LENGTH;
 const SECRET_OVERHEAD = HEADER_LENGTH + TAG_LENGTH;
-const V1_KEY_ITERATIONS = 600_000;
-const SECRET_CONTEXT = new TextEncoder().encode("calcout:secret:v1");
+const KEY_ITERATIONS = 600_000;
+const SECRET_CONTEXT = new TextEncoder().encode("calcout:secret:compact");
 
 export type ShareLink =
   | { kind: "unrelated" }
@@ -61,28 +62,6 @@ export function isSharePasswordValid(password: string): boolean {
   return sharePasswordLength(password) >= MIN_PASSWORD_LENGTH;
 }
 
-export function encodeShareSnapshot(sheet: Sheet): Uint8Array<ArrayBuffer> {
-  return new TextEncoder().encode(JSON.stringify(serializeExportFile([sheet])));
-}
-
-export function decodeShareSnapshot(bytes: Uint8Array<ArrayBuffer>): Sheet {
-  const json = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes);
-  const file: unknown = JSON.parse(json);
-  if (
-    typeof file !== "object" ||
-    file === null ||
-    !("sheets" in file) ||
-    !Array.isArray(file.sheets) ||
-    file.sheets.length !== 1
-  ) {
-    throw new Error("A share link must contain exactly one Sheet.");
-  }
-
-  const [sheet] = importExportFile(file);
-  if (!sheet) throw new Error("This share link contains no Sheet.");
-  return sheet;
-}
-
 function encodeBase64Url(bytes: Uint8Array): string {
   return btoa(String.fromCharCode(...bytes))
     .replaceAll("+", "-")
@@ -90,37 +69,18 @@ function encodeBase64Url(bytes: Uint8Array): string {
     .replace(/=+$/, "");
 }
 
-export function buildShareLink({
-  origin,
-  mode,
-  bytes,
-}: {
-  origin: string;
-  mode: "sheet" | "secret";
-  bytes: Uint8Array;
-}): string {
-  const prefix = shareLinkPrefix({ origin, mode, byteLength: bytes.length });
-  if (prefix === null) throw new ShareLinkTooLongError();
-  return prefix + encodeBase64Url(bytes);
-}
-
-function shareLinkPrefix({
-  origin,
-  mode,
-  byteLength,
-}: {
-  origin: string;
-  mode: "sheet" | "secret";
-  byteLength: number;
-}): string | null {
+function shareLinkPrefix(origin: string, mode: number, byteLength: number): string | null {
   const root = new URL(withBase("/"), origin);
-  const prefix = `${root.href}#${mode}=${SHARE_LINK_VERSION}.`;
-  const length = prefix.length + Math.ceil((byteLength * 4) / 3);
-  return length > MAX_SHARE_URL_LENGTH ? null : prefix;
+  const prefix = `${root.href}#${mode}`;
+  return prefix.length + Math.ceil((byteLength * 4) / 3) > MAX_SHARE_URL_LENGTH ? null : prefix;
 }
 
 export function createPlainShareLink({ sheet, origin }: { sheet: Sheet; origin: string }): string {
-  return buildShareLink({ origin, mode: "sheet", bytes: encodeShareSnapshot(sheet) });
+  const snapshot = encodeSnapshot(sheet);
+  if (!snapshot) throw new ShareLinkTooLongError();
+  const prefix = shareLinkPrefix(origin, snapshot.mode, snapshot.bytes.length);
+  if (prefix === null) throw new ShareLinkTooLongError();
+  return prefix + encodeBase64Url(snapshot.bytes);
 }
 
 const webCrypto = Effect.suspend(() => {
@@ -149,7 +109,7 @@ async function deriveSecretKey({
     ["deriveKey"],
   );
   return subtle.deriveKey(
-    { name: "PBKDF2", hash: "SHA-256", salt, iterations: V1_KEY_ITERATIONS },
+    { name: "PBKDF2", hash: "SHA-256", salt, iterations: KEY_ITERATIONS },
     material,
     { name: "AES-GCM", length: 256 },
     false,
@@ -173,9 +133,13 @@ export function createSecretShareLink({
   return Effect.gen(function* () {
     if (!isSharePasswordValid(password)) return yield* new SharePasswordTooShortError();
 
-    const snapshot = encodeShareSnapshot(sheet);
+    const encoded = encodeSnapshot(sheet);
+    if (!encoded) return yield* new ShareLinkTooLongError();
+    const snapshot = new Uint8Array(encoded.bytes.length + 1);
+    snapshot[0] = encoded.mode;
+    snapshot.set(encoded.bytes, 1);
     const byteLength = snapshot.length + SECRET_OVERHEAD;
-    const prefix = shareLinkPrefix({ origin, mode: "secret", byteLength });
+    const prefix = shareLinkPrefix(origin, SECRET_MODE, byteLength);
     if (prefix === null) return yield* new ShareLinkTooLongError();
     const crypto = yield* webCrypto;
     const bytes = new Uint8Array(byteLength);
@@ -227,7 +191,10 @@ export function decryptSecretShareLink({
           : malformedShareLink(cause),
     });
     return yield* Effect.try({
-      try: () => decodeShareSnapshot(new Uint8Array(snapshot)),
+      try: () => {
+        const data = new Uint8Array(snapshot);
+        return decodeSnapshot(data[0], data.subarray(1));
+      },
       catch: malformedShareLink,
     });
   });
@@ -237,21 +204,18 @@ export function readShareLink(href: string): ShareLink {
   const hashIndex = href.indexOf("#");
   if (hashIndex === -1) return { kind: "unrelated" };
   const fragment = href.slice(hashIndex + 1);
-  if (!/(?:^|&)(?:sheet|secret)=/.test(fragment)) return { kind: "unrelated" };
+  if (!/^[0-4]/.test(fragment)) return { kind: "unrelated" };
   if (href.length > MAX_SHARE_URL_LENGTH) return { kind: "oversized" };
 
-  const match = /^(sheet|secret)=([^.]+)\.([A-Za-z0-9_-]+)$/.exec(fragment);
-  if (match?.[0] !== fragment || match[2] !== SHARE_LINK_VERSION || !match[3]) {
-    return { kind: "invalid" };
-  }
-
-  const payload = match[3];
+  const mode = Number(fragment[0]);
+  const payload = fragment.slice(1);
+  if (/[^A-Za-z0-9_-]/.test(payload)) return { kind: "invalid" };
   try {
     const binary = atob(payload.replaceAll("-", "+").replaceAll("_", "/"));
     const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
     if (encodeBase64Url(bytes) !== payload) return { kind: "invalid" };
 
-    if (match[1] === "sheet") return { kind: "plain", sheet: decodeShareSnapshot(bytes) };
+    if (mode !== SECRET_MODE) return { kind: "plain", sheet: decodeSnapshot(mode, bytes) };
     return bytes.length > SECRET_OVERHEAD ? { kind: "secret", bytes } : { kind: "invalid" };
   } catch {
     return { kind: "invalid" };

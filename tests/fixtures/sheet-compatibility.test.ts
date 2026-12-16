@@ -2,7 +2,6 @@ import * as fc from "fast-check";
 import { describe, expect, test } from "vitest";
 
 import { importExportFile, readStoredSheet, serializeExportFile } from "../../src/entities/sheet";
-import { decodeShareSnapshot, encodeShareSnapshot } from "../../src/entities/sheet/share-link";
 
 const now = "2026-07-27T13:00:00.000Z";
 const created = "2026-07-20T12:11:00.5+03:00";
@@ -79,14 +78,6 @@ describe("Export File compatibility", () => {
     expect(ownHostileFields(exported)).toEqual(expectedHostile);
     expect(({} as Record<string, unknown>).polluted).toBeUndefined();
   });
-
-  test("decodes a Share snapshot with the same normalization and unknown fields", () => {
-    const { title: _title, ...untitled } = sheet;
-    const bytes = new TextEncoder().encode(
-      JSON.stringify({ ...file, sheets: [{ ...untitled, extra: 1 }] }),
-    );
-    expect(decodeShareSnapshot(bytes)).toMatchObject({ title: null, extra: 1 });
-  });
 });
 
 describe("stored Sheet compatibility", () => {
@@ -110,7 +101,7 @@ describe("stored Sheet compatibility", () => {
     });
   });
 
-  test("round-trips local timestamps through Export Files and Share links", () => {
+  test("round-trips local timestamps through Export Files", () => {
     const local = "2024-01-02T11:30:00";
     const record = { ...sheet, createdAt: local, updatedAt: local };
     expect(() => importExportFile({ ...file, sheets: [record] })).toThrow("createdAt");
@@ -121,7 +112,6 @@ describe("stored Sheet compatibility", () => {
     const exported = serializeExportFile([stored.sheet], now);
     expect(exported.sheets[0]).toMatchObject({ createdAt: utc, updatedAt: utc });
     expect(importExportFile(exported)[0]?.createdAt).toBe(utc);
-    expect(decodeShareSnapshot(encodeShareSnapshot(stored.sheet)).createdAt).toBe(utc);
   });
 
   test("accepts legacy timestamp strings and keeps identity", () => {
