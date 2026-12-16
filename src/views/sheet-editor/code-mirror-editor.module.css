@@ -155,20 +155,8 @@
 
   .root :global(.cm-calcout-result) {
     float: none;
-    display: block;
-
-    width: max-content;
+    display: inline-block;
     max-width: 100%;
-    margin-block-start: var(--sp-1);
-    margin-inline-start: 0;
-    padding-inline: 0;
-  }
-
-  /*
-   * CodeMirror adds a `<br>` after a Line that ends in a widget.
-   * A block Result gives that `<br>` its own empty line box.
-   */
-  .root :global(.cm-line):has(:global(.cm-calcout-result)) > br {
-    display: none;
+    overflow-wrap: anywhere;
   }
 }

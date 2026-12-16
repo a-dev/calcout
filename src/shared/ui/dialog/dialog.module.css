@@ -22,6 +22,7 @@
     left: 50%;
     transform: translate(-50%, -50%);
 
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     gap: var(--sp-6);
@@ -68,6 +69,7 @@
     font-weight: var(--fw-semibold);
     line-height: var(--lh-snug);
     color: var(--color-text-on-panel-primary);
+    overflow-wrap: anywhere;
     text-wrap: balance;
   }
 
@@ -93,6 +95,7 @@
 
   .footer {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--sp-3);
     justify-content: flex-end;
   }

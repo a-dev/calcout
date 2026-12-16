@@ -56,3 +56,42 @@ test("only the outer edges of a Sheet get extra padding", async ({ page }) => {
     await expect(lines.last()).toHaveCSS("padding-bottom", "16px");
   }
 });
+
+test("short Results stay beside their Lines on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/calcout/");
+  await page.locator(".cm-content").click();
+  await page.keyboard.insertText("123+10");
+  const result = page.locator(".cm-calcout-result");
+  await expect(result).toHaveText("133");
+  expect(
+    await result.evaluate((node) => {
+      const range = document.createRange();
+      range.selectNodeContents(node.closest(".cm-line")!.firstChild!);
+      return node.getBoundingClientRect().top < range.getBoundingClientRect().bottom;
+    }),
+  ).toBe(true);
+  await page.keyboard.press("Enter");
+  await page.keyboard.insertText("123456789012345 + 123456789012345");
+  const longResult = page.locator(".cm-calcout-result").last();
+  await expect(longResult).toHaveText("246913578024690");
+  await expect(longResult).toBeInViewport({ ratio: 1 });
+});
+
+test("returning to the Library leaves search closed and the delete dialog in view", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("/calcout/");
+  await page.getByRole("button", { name: "Back to Library" }).click();
+  await expect(page.getByRole("button", { name: "Clean library" })).toBeVisible();
+  await page.getByRole("button", { name: "Search titles" }).click();
+  const search = page.getByRole("searchbox");
+  await expect(search).toBeFocused();
+  expect(
+    await search.evaluate((field) => parseFloat(getComputedStyle(field).fontSize)),
+  ).toBeGreaterThanOrEqual(16);
+  await page.getByRole("button", { name: "Back to Sheet" }).click();
+  await page.getByRole("button", { name: "Delete sheet", exact: true }).click();
+  await expect(page.getByRole("dialog")).toBeInViewport({ ratio: 1 });
+});

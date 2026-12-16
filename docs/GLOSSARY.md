@@ -133,7 +133,7 @@ The CodeMirror editor that shows the Lines of the selected sheet.
 _Avoid_: Text area, input, code editor
 
 **Result widget**:
-The element that shows a Result. It is next to its Line on a wide screen and under it on a narrow screen. It is not part of the document text or undo history. A click copies the full-precision value.
+The element that shows a Result. It appears beside its Line when it fits and below it otherwise. It is not part of the document text or undo history. A click copies the full-precision value.
 _Avoid_: Result cell, gutter value, annotation
 
 **Semantic highlight**:

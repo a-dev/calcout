@@ -29,10 +29,16 @@ const ICON_SIZE = 16;
 type SheetControlsProps = {
   sheet: Sheet;
   onLeave: () => void;
+  onFocusLibraryFilter: () => void;
   onExportSheet: () => void;
 };
 
-export function SheetControls({ sheet, onLeave, onExportSheet }: SheetControlsProps): ReactElement {
+export function SheetControls({
+  sheet,
+  onLeave,
+  onFocusLibraryFilter,
+  onExportSheet,
+}: SheetControlsProps): ReactElement {
   const [activeResult, setActiveResult] = useState<ActiveResult>(NO_RESULT);
   const [deleting, setDeleting] = useState(false);
   const [sharing, setSharing] = useState(false);
@@ -164,7 +170,7 @@ export function SheetControls({ sheet, onLeave, onExportSheet }: SheetControlsPr
         lines={sheet.lines}
         displaySettings={sheet.display}
         onLinesChange={libraryStore.replaceLines}
-        onFocusLibraryFilter={onLeave}
+        onFocusLibraryFilter={onFocusLibraryFilter}
         onLeaveEditor={onLeave}
         onActiveResultChange={setActiveResult}
         onExportSheet={onExportSheet}

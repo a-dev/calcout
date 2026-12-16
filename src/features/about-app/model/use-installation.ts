@@ -1,7 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { useEffectTask } from "../../../shared/lib/effect";
-import { showToast } from "../../../shared/ui";
 import { startInstallPrompt, type BeforeInstallPromptEvent } from "./install-prompt";
 
 export type InstallState = "ios" | "available" | "unavailable";
@@ -18,10 +17,9 @@ function isIosBrowser(): boolean {
   );
 }
 
-export function useInstallation(storageIsEvictable: boolean): Installation {
+export function useInstallation(): Installation {
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [iosInstall] = useState(isIosBrowser);
-  const durabilityNudgeShown = useRef(false);
 
   useEffect(() => {
     const captureInstallPrompt = (event: Event) => {
@@ -45,39 +43,9 @@ export function useInstallation(storageIsEvictable: boolean): Installation {
     },
   );
 
-  const showPrompt = useCallback(
-    (event: BeforeInstallPromptEvent) => {
-      if (!isRunning()) run(startInstallPrompt(event));
-    },
-    [run, isRunning],
-  );
-
   const install = () => {
-    if (installPrompt !== null) showPrompt(installPrompt);
+    if (installPrompt !== null && !isRunning()) run(startInstallPrompt(installPrompt));
   };
-
-  useEffect(() => {
-    if (!storageIsEvictable || durabilityNudgeShown.current) return;
-    if (iosInstall) {
-      durabilityNudgeShown.current = true;
-      showToast(
-        "Some browsers are more likely to grant persistent storage after you install Calcout. On iPhone or iPad, choose Share → Add to Home Screen.",
-      );
-      return;
-    }
-    if (installPrompt === null) return;
-    durabilityNudgeShown.current = true;
-    const capturedPrompt = installPrompt;
-    showToast(
-      "Some browsers are more likely to grant persistent storage after you install Calcout.",
-      {
-        action: {
-          label: "Install Calcout",
-          run: () => showPrompt(capturedPrompt),
-        },
-      },
-    );
-  }, [installPrompt, iosInstall, showPrompt, storageIsEvictable]);
 
   return {
     state: iosInstall ? "ios" : installPrompt === null ? "unavailable" : "available",

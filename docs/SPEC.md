@@ -75,7 +75,7 @@ The wide layout shows the Library pane and the Sheet pane side by side. The narr
 - On narrow screens the Sheet controls show "Back to Library", the Sheet title, the Font size buttons, "Share", "Delete sheet", and the "Sheet actions" menu. The menu also holds Money Mode and Line numbers.
 - The Sheet editor shows the Lines with Semantic highlight.
 - While you type a Line, the text you already finished keeps its spacing and weight. An unfinished Line keeps its operators, Line References, Label, `=`, and Variable or Function Definition head. Its other text shows in the invalid color.
-- A Result widget shows each Result. A click on it copies the value.
+- A Result widget shows each Result beside its Line when it fits and below it otherwise. A click on it copies the value.
 - An Unresolved mark shows a name that Calcout cannot resolve.
 
 ### Keyboard

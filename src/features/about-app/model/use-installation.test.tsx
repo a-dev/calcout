@@ -10,7 +10,7 @@ import {
 import { useInstallation } from "./use-installation";
 
 function Probe() {
-  const { state, install } = useInstallation(false);
+  const { state, install } = useInstallation();
   return <button onClick={install}>{state}</button>;
 }
 

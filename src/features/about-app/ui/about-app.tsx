@@ -1,4 +1,4 @@
-import { useId, useState, type ReactElement } from "react";
+import { useState, type ReactElement } from "react";
 
 import {
   ArrowSquareOutIcon,
@@ -57,14 +57,10 @@ export function AboutApp({
   onRequestPersistence,
 }: AboutAppProps): ReactElement {
   const [open, setOpen] = useState(false);
-  const storageWarningId = useId();
-  const installation = useInstallation(storageStatus === "evictable");
+  const installation = useInstallation();
   const close = () => setOpen(false);
   const canRequest =
     REQUESTABLE.includes(storageStatus) && typeof navigator.storage?.persist === "function";
-  const atRisk =
-    storageNearlyFull || REQUESTABLE.includes(storageStatus) || storageStatus === "unavailable";
-
   const denied = storageStatus === "denied";
   const installButton =
     installation.state === "available" ? (
@@ -84,21 +80,12 @@ export function AboutApp({
       <button
         className={cx(styles.trigger, borders.roundedM)}
         type="button"
-        aria-describedby={atRisk ? storageWarningId : undefined}
         onClick={() => setOpen(true)}
       >
         <InfoIcon className={styles.triggerIcon} size={ICON_SIZE} aria-hidden="true" />
         <span className={styles.triggerLabel}>About</span>
-        <span className={styles.triggerHint} aria-hidden="true">
-          {atRisk ? <span className={styles.triggerDot} /> : null}
-          <CaretRightIcon size={14} />
-        </span>
+        <CaretRightIcon size={14} aria-hidden="true" />
       </button>
-      {atRisk ? (
-        <span id={storageWarningId} className={utils.visuallyHidden}>
-          Storage attention needed
-        </span>
-      ) : null}
       <Dialog
         open={open}
         classNames={{ popup: styles.popup }}

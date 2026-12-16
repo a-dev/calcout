@@ -621,7 +621,7 @@
 
   .topic {
     gap: var(--sp-2);
-    padding-inline: var(--sp-1);
+    padding-inline: var(--sp-4);
   }
 
   .shortcuts-menu {

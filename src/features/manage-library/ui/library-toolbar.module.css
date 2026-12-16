@@ -127,7 +127,7 @@
   padding-inline-end: var(--sp-2);
   border: 0;
 
-  font-size: var(--fs-m);
+  font-size: max(16px, var(--fs-m));
   color: var(--color-text-primary);
 
   background-color: transparent;

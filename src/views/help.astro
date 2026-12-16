@@ -60,7 +60,7 @@ const contents = [
     </h3>
     <p class={styles.body}>
       A Sheet is a list of Lines that can mix prose and math. When a Line produces a value, Calcout
-      shows its Result beside the Line on wide screens and below it on narrow screens.
+      shows its Result beside the Line when it fits and below it otherwise.
     </p>
     <HelpExample fixture={HELP_EXAMPLES.arithmetic} />
 
@@ -505,9 +505,9 @@ const contents = [
       Narrow screens
     </h3>
     <p class={styles.body}>
-      On narrow screens, Calcout shows the Library pane and the Sheet pane one at a time and places
-      each Result below its Line. Use "Back to Library" and "Back to Sheet" to move between panes,
-      and open "Sheet actions" for Money Mode and Line numbers.
+      On narrow screens, Calcout shows the Library pane and the Sheet pane one at a time. Use "Back
+      to Library" and "Back to Sheet" to move between panes, and open "Sheet actions" for Money Mode
+      and Line numbers.
     </p>
     <a class:list={[styles.topicReturn, styles.link]} href="#topics">
       <ArrowUpIcon size={16} aria-hidden="true" /> Back to contents

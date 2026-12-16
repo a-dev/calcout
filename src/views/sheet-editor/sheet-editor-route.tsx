@@ -123,7 +123,7 @@ export function SheetEditorRoute(): ReactElement {
 
   const exportLibrary = () => downloadExportFile(library.sheets, "library");
 
-  const showLibrary = () => {
+  const focusLibraryFilter = () => {
     flushSync(() => setLayout("library"));
     filterRef.current?.focus();
   };
@@ -183,7 +183,8 @@ export function SheetEditorRoute(): ReactElement {
               <SheetControls
                 key={selected.id}
                 sheet={selected}
-                onLeave={showLibrary}
+                onLeave={() => setLayout("library")}
+                onFocusLibraryFilter={focusLibraryFilter}
                 onExportSheet={() => exportSheet(selected)}
               />
             )}
